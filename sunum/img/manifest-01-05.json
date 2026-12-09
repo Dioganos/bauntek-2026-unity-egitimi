@@ -1,0 +1,139 @@
+[
+  {
+    "mdFile": "01-giris.md",
+    "slideTitle": "Giriş",
+    "image": "img/gen/giris.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: a cozy game-jam desk with a laptop showing a tiny pixel platformer scene, a game controller, a small trophy, a calendar page with a circled day and a mug; welcoming mood. Crisp pixel-art, deep navy blue background, bright yellow and light green accents, no text.",
+    "placement": "side"
+  },
+  {
+    "mdFile": "02-sektor.md",
+    "slideTitle": "Tek sektör, farklı oyunlar ve ekipler",
+    "image": "img/jam4.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://jaideng123.itch.io/rebound",
+    "license": "Belirsiz: Rebound ekibinin oyun görseli, lisans belirtilmemiş; eğitim amaçlı, oyunu tanıtmak için gösterim",
+    "attribution": "Rebound (Seattle Indies Slow Jam 2021), geliştirici jaideng123, itch.io",
+    "placement": "side"
+  },
+  {
+    "mdFile": "02-sektor.md",
+    "slideTitle": "Roller aynı oyunda buluşur",
+    "image": "img/gen/roller.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: five small pixel characters standing around a glowing game window, each holding a different tool: a laptop, a notebook with a flowchart, a paintbrush, headphones, a checklist clipboard. Crisp pixel-art, deep navy blue background, bright yellow and light green accents, no text.",
+    "placement": "side"
+  },
+  {
+    "mdFile": "02-sektor.md",
+    "slideTitle": "Fikirden yayına: her aşamada başka soru",
+    "image": "img/gen/asamalar.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: a staircase of six steps rising left to right, each step with a small icon (lightbulb, sketch paper, small playable level, package box, small flag, globe) and a tiny character climbing. Crisp pixel-art, deep navy blue background, bright yellow and light green accents, no text.",
+    "placement": "bottom"
+  },
+  {
+    "mdFile": "02-sektor.md",
+    "slideTitle": "Küçük döngüler, sağlam ilerleme",
+    "image": "img/gen/dongu.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: a circular loop of four pixel icons connected by arrows (pencil, play button on a game window, magnifying glass, green check mark) with a tiny character in the middle. Crisp pixel-art, deep navy blue background, bright yellow and light green accents, no text.",
+    "placement": "side"
+  },
+  {
+    "mdFile": "02-sektor.md",
+    "slideTitle": "Jam için küçük araç kutusu",
+    "image": "img/gen/aractkutusu.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: an open toolbox with game-dev tools sticking out (game controller, branch icon of three dots and lines, pencil, pixel cube, headphones, gear). Crisp pixel-art, deep navy blue background, bright yellow and light green accents, no text.",
+    "placement": "side"
+  },
+  {
+    "mdFile": "03-ai-bugun.md",
+    "slideTitle": "Görsel ve 3D üretim: hızlı taslak, insan kontrolü",
+    "image": "img/gen/gorsel3d.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: left a sprite-sheet grid of four small walking-character frames, right a simple low-poly 3D cube and sphere with a wireframe overlay, a sparkle between them suggesting a quick AI draft. Crisp pixel-art, deep navy blue background, bright yellow and light green accents, no text.",
+    "placement": "side"
+  },
+  {
+    "mdFile": "03-ai-bugun.md",
+    "slideTitle": "Ses ve video: kısa üret, oyunda kontrol et",
+    "image": "img/web2/audacity-3-dark.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Audacity_Version_3_in_Dark_Theme.png",
+    "license": "CC BY-SA 4.0",
+    "attribution": "Peter H Sampson, Wikimedia Commons, Audacity 3 ses düzenleyici ekranı",
+    "placement": "side"
+  },
+  {
+    "mdFile": "04-benim-duzenim.md",
+    "slideTitle": "Otomasyon sınırlarla çalışır",
+    "image": "img/web2/blender-2.90-screenshot.jpg",
+    "kind": "screenshot",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Blender_2.90.1_screenshot.png",
+    "license": "CC0 1.0",
+    "attribution": "Zanzurdo, Wikimedia Commons, Blender 2.90.1 ekran görüntüsü; atıf zorunlu değil",
+    "placement": "side"
+  },
+  {
+    "mdFile": "05-ai-ve-oyun.md",
+    "slideTitle": "Kullanım artıyor; güven aynı hızda artmıyor",
+    "image": "img/web2/gdc-2019-entrance.jpg",
+    "kind": "photo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Game_Developers_Conference_2019_entrance,_Moscone_Center_(3).jpg",
+    "license": "CC BY 2.0",
+    "attribution": "Official GDC, Wikimedia Commons, Game Developers Conference 2019 girişi, Moscone Center (CC BY 2.0)",
+    "placement": "side"
+  },
+  {
+    "mdFile": "05-ai-ve-oyun.md",
+    "slideTitle": "Jam'de AI için trafik ışığı",
+    "image": "img/gen/trafik.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: a large traffic light with three lit lamps stacked vertically, each with a small icon (lightbulb on green, magnifying glass on yellow, crossed-out circle on red), small robot head beside it. Crisp pixel-art, deep navy blue background, no text.",
+    "placement": "side"
+  },
+  {
+    "mdFile": "05-ai-ve-oyun.md",
+    "slideTitle": "Jam için küçük AI araç seti",
+    "image": "img/web2/kenney-pixel-platformer-sample.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://kenney.nl/assets/pixel-platformer",
+    "license": "CC0 1.0",
+    "attribution": "Kenney (kenney.nl), Pixel Platformer; atıf zorunlu değil, gönüllü",
+    "placement": "side"
+  },
+  {
+    "mdFile": "04-benim-duzenim.md",
+    "slideTitle": "Araç kutum",
+    "image": "img/wrapper.png",
+    "kind": "screenshot",
+    "sourceUrl": "",
+    "license": "own",
+    "attribution": "",
+    "placement": "side"
+  }
+]

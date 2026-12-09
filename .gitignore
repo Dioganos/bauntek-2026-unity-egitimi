@@ -1,0 +1,31 @@
+# Repoya girmeyen çalışma klasörleri
+/_capture/
+/_indirilen*/
+/arastirma/
+/duyuru/
+/unity_game_jam_e_itim_plan_sohbet_kayd.md
+/.claude/
+
+# Sunum: yedekler, ekran görüntüleri, kılavuz
+/sunum/_yedek/
+/sunum/tools/shots/
+/sunum/prova-kilavuzu.html
+/sunum/img/_opt/
+/sunum/icerik-*.md
+
+# Unity'nin yeniden ürettiği klasörler
+**/[Ll]ibrary/
+**/[Tt]emp/
+**/[Ll]ogs/
+**/[Oo]bj/
+**/[Uu]ser[Ss]ettings/
+**/[Bb]uilds/
+
+# IDE / çözüm dosyaları
+*.csproj
+*.sln
+*.slnx
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,65 @@
+[
+  {
+    "style": "Neo-retro (PSX)",
+    "image": "img/stiller/psx-crow-country.jpg",
+    "game": "Crow Country",
+    "sourceUrl": "https://store.steampowered.com/app/1996010/Crow_Country/",
+    "license": "Tüm hakları saklı (SFB Games). Steam mağaza ekran görüntüsü, ders içi atıflı alıntı. Açık lisans yok.",
+    "attribution": "Crow Country, SFB Games. Steam mağaza ekran görüntüsü.",
+    "itchTag": "https://itch.io/games/tag-psx"
+  },
+  {
+    "style": "Voxel art",
+    "image": "img/stiller/voxel-microlandia.jpg",
+    "game": "Microlandia",
+    "sourceUrl": "https://explodi.itch.io/microlandia",
+    "license": "Tüm hakları saklı (explodi, importerexporter). itch.io sayfası ekran görüntüsü, ders içi atıflı alıntı. Lisans sayfada belirtilmemiş.",
+    "attribution": "Microlandia, explodi ve importerexporter. itch.io oyun sayfası ekran görüntüsü.",
+    "itchTag": "https://itch.io/games/tag-voxel"
+  },
+  {
+    "style": "Cel shaded",
+    "image": "img/stiller/cel-lollihop.jpg",
+    "game": "Lollihop",
+    "sourceUrl": "https://zhamul.itch.io/lollihop",
+    "license": "Tüm hakları saklı (Zhamul, Kronk, routalanttu). itch.io sayfası ekran görüntüsü, ders içi atıflı alıntı. Lisans sayfada belirtilmemiş.",
+    "attribution": "Lollihop, Zhamul, Kronk ve routalanttu. itch.io oyun sayfası ekran görüntüsü.",
+    "itchTag": "https://itch.io/games/tag-cel-shaded"
+  },
+  {
+    "style": "Pixel art",
+    "image": "img/stiller/pixel-hyper-light-drifter.jpg",
+    "game": "Hyper Light Drifter",
+    "sourceUrl": "https://store.steampowered.com/app/257850/Hyper_Light_Drifter/",
+    "license": "Tüm hakları saklı (Heart Machine). Steam mağaza ekran görüntüsü, ders içi atıflı alıntı. Açık lisans yok.",
+    "attribution": "Hyper Light Drifter, Heart Machine. Steam mağaza ekran görüntüsü.",
+    "itchTag": "https://itch.io/games/tag-pixel-art"
+  },
+  {
+    "style": "Low poly",
+    "image": "img/stiller/lowpoly-lonely-mountains.jpg",
+    "game": "Lonely Mountains: Downhill",
+    "sourceUrl": "https://store.steampowered.com/app/711540/Lonely_Mountains_Downhill/",
+    "license": "Tüm hakları saklı (Megagon Industries). Steam mağaza ekran görüntüsü, ders içi atıflı alıntı. Açık lisans yok.",
+    "attribution": "Lonely Mountains: Downhill, Megagon Industries. Steam mağaza ekran görüntüsü.",
+    "itchTag": "https://itch.io/games/tag-low-poly"
+  },
+  {
+    "style": "Hand drawn",
+    "image": "img/stiller/handdrawn-cuphead.jpg",
+    "game": "Cuphead",
+    "sourceUrl": "https://store.steampowered.com/app/268910/Cuphead/",
+    "license": "Tüm hakları saklı (Studio MDHR). Steam mağaza ekran görüntüsü, ders içi atıflı alıntı. Açık lisans yok.",
+    "attribution": "Cuphead, Studio MDHR Entertainment. Steam mağaza ekran görüntüsü.",
+    "itchTag": "https://itch.io/games/tag-hand-drawn"
+  },
+  {
+    "style": "1-bit",
+    "image": "img/stiller/onebit-obra-dinn.jpg",
+    "game": "Return of the Obra Dinn",
+    "sourceUrl": "https://store.steampowered.com/app/653530/Return_of_the_Obra_Dinn/",
+    "license": "Tüm hakları saklı (Lucas Pope). Steam mağaza ekran görüntüsü, ders içi atıflı alıntı. Açık lisans yok.",
+    "attribution": "Return of the Obra Dinn, Lucas Pope. Steam mağaza ekran görüntüsü.",
+    "itchTag": "https://itch.io/games/tag-1-bit"
+  }
+]

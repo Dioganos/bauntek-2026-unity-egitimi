@@ -1,0 +1,302 @@
+# SÖZLÜK
+
+- **1-bit** — görüntüyü iki renkle kuran ve ara tonları desenlerle anlatan görsel stil.
+- **Asset** — projedeki model, doku, ses, script veya prefab gibi dosya.
+- **Asset Store** — hazır asset ve araçların sunulduğu Unity mağazası.
+- **Batchmode** — Unity Editörü'nü kullanıcı etkileşimi beklemeden çalıştırma modu.
+- **Build** — projeden oyuncunun çalıştırabileceği oyun çıktısı üretme işlemi.
+- **Built-in** — Unity'nin eski yerleşik render pipeline'ı.
+- **C# event** — dinleyicilerin kodla abone olduğu olay mekanizması.
+- **Cel shaded** — sert ışık bantları ve konturlarla çizgi film görünümü veren 3B stil.
+- **CLI** — programları yazılı komutlarla kullandığın arayüz.
+- **Collider** — bir nesnenin çarpışma sınırını tanımlayan component.
+- **Component** — GameObject'e özellik ya da davranış ekleyen parça.
+- **Console** — Unity'nin log, uyarı ve hataları gösteren paneli.
+- **Core loop** — oyuncunun oyun boyunca tekrar ettiği ana eylem döngüsü.
+- **Cozy** — rahatlık ve sakinlik hissini öne çıkaran oyun yaklaşımı.
+- **Çıkış kodu** — bir komutun başarı ya da hata durumunu bildiren sayı.
+- **EditMode test** — oyun çalışmadan editör ortamında yürütülen otomatik test.
+- **Flat shading** — her yüzeyi tek normal yönüyle aydınlatan köşeli gölgeleme yöntemi.
+- **Game** — oyuncunun kameradan göreceği oyun görüntüsü.
+- **Game feel** — girdilerin oyuncuda oluşturduğu hareket, görüntü ve ses hissi.
+- **GameObject** — component'leri taşıyan temel sahne nesnesi.
+- **GetComponent** — GameObject üzerindeki belirli component'i bulan çağrı.
+- **Git çatışması** — aynı dosyadaki değişikliklerin otomatik birleşememesi.
+- **Greybox** — basit şekillerle kurulan oynanabilir bölüm taslağı.
+- **GUID** — Unity'nin bir asset'i tanımak için kullandığı benzersiz kimlik.
+- **Hand drawn** — çizim ve animasyonları elle üretilmiş bir dille sunan görsel stil.
+- **HDRP** — yüksek görsel kalite hedefleyen High Definition Render Pipeline.
+- **Hierarchy** — açık sahnedeki GameObject'lerin üst-alt ilişkili listesi.
+- **Import ayarı** — dışarıdan gelen asset'in Unity'ye nasıl alınacağını belirleyen ayar.
+- **Input System** — cihaz girdilerini eylemler üzerinden yöneten Unity paketi.
+- **Inspector** — seçili nesnenin component ve alanlarını gösteren panel.
+- **Inspector değeri** — bir component'in Inspector üzerinden düzenlenen alanı.
+- **Instance** — bir prefab'dan sahneye yerleştirilmiş örnek.
+- **Iteration** — dene, gözle, değiştir ve yeniden dene döngüsü.
+- **Juice** — mekaniği daha okunur ve tatmin edici yapan geri bildirim katmanları.
+- **Log** — işlem sırasında oluşan bilgi, uyarı ve hataların kaydı.
+- **Low poly** — az sayıda üçgen ve köşeli yüzeylerle kurulan 3B stil.
+- **MagicaVoxel** — voxel modelleri üretmek ve dışa aktarmak için kullanılan araç.
+- **MonoBehaviour** — script'in GameObject'e component olarak takılmasını sağlayan taban sınıf.
+- **MVP** — fikrin çalıştığını gösteren en küçük oynanabilir ürün.
+- **Neo-retro (PSX)** — ilk PlayStation döneminin teknik sınırlarını taklit eden 3B stil.
+- **OpenUPM** — topluluk Unity paketleri için kullanılan bağımsız kayıt kaynağı.
+- **Outline** — nesnenin dış sınırını belirginleştiren çizgi efekti.
+- **Package Manager** — Unity paketlerini ekleyen, kaldıran ve gösteren editör penceresi.
+- **Pixel art** — görüntüyü tek tek yerleştirilen piksellerle kuran görsel stil.
+- **Pixel Perfect Camera** — pikselleri sabit ölçekte ve keskin gösteren Unity kamera bileşeni.
+- **Pipeline** — bir işin girdiden sonuca kadar geçtiği üretim hattı.
+- **Pipeline paketi** — açık editörü yerel komutlarla kontrol eden `com.unity.pipeline` paketi.
+- **Placeholder** — son içerik hazır olana kadar kullanılan geçici asset.
+- **Play Mode** — oyunun Unity Editörü içinde çalıştırıldığı test durumu.
+- **Playtest** — oyunu oynatıp davranışı ve deneyimi gözlemleme.
+- **Point filtre** — pikselleri yumuşatmadan en yakın örnekle büyüten doku filtresi.
+- **Polish** — çalışan oyunun sunum ve ayrıntılarını iyileştiren son düzenlemeler.
+- **Postmortem** — proje sonunda iyi ve kötü gidenleri inceleyen değerlendirme.
+- **Post-process** — sahne çizildikten sonra görüntünün tamamına uygulanan işlem.
+- **Prefab** — tekrar kullanılmak üzere kaydedilmiş GameObject şablonu.
+- **Prefab override** — bir instance'ta ana prefab'dan farklı ayarlanan değer.
+- **Prefab Variant** — başka bir prefab'dan türeyip yalnız farklarını saklayan prefab.
+- **Project** — diskteki asset'leri gösteren Unity paneli.
+- **Prototype** — bir fikri hızlıca sınayan erken sürüm.
+- **Referans** — bir asset ya da component'in başka bir nesneyi işaret eden bağlantısı.
+- **Render pipeline** — sahnedeki veriyi ekrandaki kareye dönüştüren çizim sistemi.
+- **Rigidbody** — nesneyi fizik simülasyonuna katan component.
+- **Scene** — bir oyun bölümündeki GameObject düzenini saklayan dosya ve editör görünümü.
+- **Scope** — proje için seçilen işlerin ve özelliklerin sınırı.
+- **Scope creep** — yeni fikirlerle kapsamın kontrolsüz büyümesi.
+- **ScriptableObject** — sahneden bağımsız veri tutan Unity asset türü.
+- **SerializeField** — private alanı Inspector'da düzenlenebilir yapan etiket.
+- **Tek sorumluluk** — bir parçanın tek ve açık bir işi olması ilkesi.
+- **Toon ramp** — ışık değerini sınırlı renk bantlarına eşleyen gölgeleme rampası.
+- **Transform** — nesnenin konum, dönüş ve ölçek bilgisini tutan component.
+- **Trigger** — içine giriş ve çıkışı olay olarak bildiren collider alanı.
+- **Unity CLI** — `unity` komutuyla çalışan resmi bağımsız Unity yönetim aracı.
+- **Unity Registry** — Unity'nin resmi paket kayıt kaynağı.
+- **UnityEvent** — fonksiyon bağlantısını Inspector'dan kuran olay türü.
+- **URP** — Unity'nin genel amaçlı Universal Render Pipeline'ı.
+- **Vertex jitter** — mesh köşelerini düşük hassasiyetli konumlara kaydıran titreşim efekti.
+- **Vertical slice** — temel deneyimi baştan sona küçük ölçekte gösteren çalışır parça.
+- **Voxel art** — dünyayı küçük küplerden oluşan 3B piksellerle kuran görsel stil.
+- **Yaşam döngüsü** — Unity'nin script fonksiyonlarını belirli anlarda çağırma düzeni.
+
+# SÖZLÜK
+
+- **agent plugin** — ajana Unity'yle çalışma talimatları veren, MCP sunucusu içermeyen resmî Unity paketi.
+- **AI istemcisi** — MCP araçlarını çağıran terminal, IDE veya masaüstü uygulaması.
+- **ajan** — bir hedef için dosya ve komut araçlarını kullanarak adım atabilen AI sistemi.
+- **API** — kod parçalarının birbirini kullanmasını sağlayan sınıf, yöntem ve kurallar bütünü.
+- **asset** — oyunda kullanılan görsel, ses, model, animasyon veya başka içerik dosyası.
+- **build** — Unity projesinden oynanabilir uygulama üretme işlemi.
+- **Built-in Render Pipeline** — Unity'nin eski yerleşik görüntü oluşturma hattı.
+- **commit** — projenin belirli bir anını Git geçmişine kaydeden sürüm kontrol noktası.
+- **component** — bir GameObject'e davranış veya özellik ekleyen Unity parçası.
+- **Console** — Unity'nin hata, uyarı ve bilgi mesajlarını gösteren penceresi.
+- **debug** — hatanın nedenini bulup düzeltme süreci.
+- **deprecated** — yerine yeni yol önerilen, kullanımdan kaldırılma sürecindeki özellik.
+- **Git** — dosya değişikliklerini geçmiş hâlinde kaydeden sürüm kontrol sistemi.
+- **GUID** — Unity'nin asset referanslarını bağladığı benzersiz kimlik.
+- **IDE** — kod yazma, çalıştırma ve hata ayıklama araçlarını bir araya getiren geliştirme ortamı.
+- **IDE eklentisi** — var olan kod editörüne yeni özellik ekleyen küçük yazılım.
+- **Input Manager** — Unity'nin eski girdi sistemi.
+- **Input System** — Unity'nin paket olarak gelen yeni girdi sistemi.
+- **Inspector** — seçili Unity nesnesinin component ve değerlerini gösteren panel.
+- **izin** — ajanın okuyabileceği, yazabileceği veya çalıştırabileceği işlemlerin sınırı.
+- **kural dosyası** — ajana proje ortamını, sınırları ve çalışma biçimini anlatan metin dosyası.
+- **lisans** — bir asset'i hangi koşullarda kullanabileceğini belirleyen izinler bütünü.
+- **MCP** — Model Context Protocol; AI'ın dış araçları ortak bir yöntemle çağırmasını sağlayan protokol.
+- **MCP sunucusu** — bir uygulamanın işlemlerini AI'ın çağırabileceği araçlara çeviren bağlantı katmanı.
+- **merge** — farklı Git değişikliklerini tek geçmişte birleştirme işlemi.
+- **pipeline paketi** — Unity CLI komutlarını açık Unity projesine bağlayan proje paketi.
+- **prefab** — tekrar kullanılabilen GameObject düzenini asset olarak saklayan Unity yapısı.
+- **prompt** — AI'a verilen görev, bağlam ve sınırların bütünü.
+- **shader** — bir yüzeyin ekranda nasıl çizileceğini belirleyen program.
+- **shell** — terminal komutlarını çalıştıran ortam.
+- **skybox** — oyun dünyasının uzak arka planını çevreleyen görsel ortam.
+- **sohbet botu** — verilen metne yine metinle yanıt üreten AI aracı.
+- **sprite** — çoğunlukla 2D oyunda kullanılan tek görsel ya da görsel parçası.
+- **sürüm kontrolü** — değişiklikleri kaydedip karşılaştırmayı ve geri dönmeyi sağlayan çalışma yöntemi.
+- **terminal ajanı** — proje dosyalarına ve terminale erişerek yazılı komutlarla çalışan AI aracı.
+- **texture** — bir yüzeyin görünümünü taşıyan görüntü verisi.
+- **token** — AI'ın okuduğu ve ürettiği metni ölçmekte kullanılan küçük metin birimi.
+- **uGUI** — Canvas tabanlı eski Unity arayüz sistemi.
+- **UI Toolkit** — UXML, USS ve VisualElement kullanan Unity arayüz sistemi.
+- **URP** — Universal Render Pipeline; farklı cihazlara ölçeklenen modern Unity görüntü oluşturma hattı.
+- **YAML** — Unity sahne ve prefab dosyalarının insan tarafından okunabilen metin biçimi.
+- **yıkıcı araç** — dosya silme veya geri alınması zor proje değişikliği yapabilen araç.
+- **`.meta` dosyası** — Unity asset'inin kimliğini ve içe aktarma ayarlarını tutan eş dosya.
+
+# SÖZLÜK
+
+- **agent** — verilen hedef için okuyabilen, araç kullanabilen ve sonuç üreten AI çalışanı.
+- **araştırmacı** — kaynaklardan olgu ve gerekçe toplayan agent.
+- **bağlam** — modelin o turda görebildiği istekler, dosyalar, kararlar ve konuşma geçmişi.
+- **brief** — agent'a verilen hedef, sınır, kaynak ve bitti tanımını içeren kısa görev tarifi.
+- **brief kapısı** — işe başlamadan gerekli belirsizlikleri tek turda kapatma adımı.
+- **çalışma kuralı dosyası** — agent'ın proje içinde nasıl davranacağını ve hangi sınırları koruyacağını anlatan kalıcı talimat.
+- **damıtma** — ham rapordan yalnız kalıcı karar, gerekçe ve kanıtı çıkarma.
+- **delegasyon** — işi başka bir agent'a açık hedef ve sınırlarla verme.
+- **devir notu** — yeni oturumun işi kaldığı yerden alması için yazılan kısa aktarım.
+- **doğrulayıcı** — bir iddianın hangi sınıra kadar kanıtlandığını araştıran bağımsız agent.
+- **düşünme seviyesi / effort** — modelin yanıt öncesi akıl yürütmeye ayırdığı kapasite ayarı.
+- **eleştirmen** — sonucu somut kırılma senaryolarıyla sınayan bağımsız agent.
+- **görev durumu dosyası** — uzun bir işin güncel hedefini, kararlarını ve sıradaki adımını tutan geçici not.
+- **hook** — belirli bir olayda otomatik çalışan kontrol veya yardımcı adım.
+- **ikinci görüş** — aynı kararı farklı bir model ailesinin bağımsız biçimde incelemesi.
+- **iniş kontrolü** — planlanan her işin gerçekten ürüne bağlandığını kanıtla denetleme.
+- **kaçış kuralı** — ucuz modelin çürütülen işini, sınırlı sayıda daha güçlü modele devretme yöntemi.
+- **keşifçi** — ilgili dosya, yol veya mevcut yapıyı bulan agent.
+- **kota** — belirli bir zaman aralığında kullanılabilen model kapasitesi.
+- **köprü** — bir AI motorunun diğerine sınırları belirli bir soru göndermesini sağlayan bağlantı.
+- **kütüphane** — projeden bağımsız, kanıtlı ve tek konulu bilgi kayıtları bütünü.
+- **orkestratör** — işi parçalayan, doğru role dağıtan ve sonuçları birleştiren ana agent.
+- **proje haritası** — bir depoda önemli bilginin hangi dosyada olduğunu gösteren kısa yol dizini.
+- **reviewer** — uygulayıcının çıktısını bağımsız gözle inceleyen kontrol rolü.
+- **shader** — GPU'nun bir yüzeyin veya pikselin nasıl çizileceğine karar veren programı.
+- **skill** — belirli bir görev türü için paketlenmiş tekrar kullanılabilir talimat ve kaynak kümesi.
+- **token** — modelin metni işlerken kullandığı küçük metin birimi.
+- **Unity CLI** — Unity'yi komut satırından çalıştırma biçimi.
+- **uygulayıcı** — kararlaştırılmış değişikliği yapan agent.
+- **wrapper** — komut satırı araçlarını, profilleri ve kontrolleri ortak bir masaüstü arayüzünde birleştiren uygulama katmanı.
+
+# SÖZLÜK
+
+- **align-items** — Flexbox öğelerini çapraz eksende hizalayan kural.
+- **alpha** — Pikselin saydamlık değeri; 0 görünmez, 1 tam görünürdür.
+- **alpha clipping** — Eşiğin altındaki pikselleri tamamen atan görünürlük yöntemi.
+- **Animation Clip** — Bir özelliğin zaman içindeki değişimini anahtar karelerle saklayan asset.
+- **anticipation** — Ana hareketten önce yönü ve gücü haber veren hazırlık hareketi.
+- **Append** — Tween'i bir Sequence'in sonuna ekleyen işlem.
+- **asset** — Unity Project penceresindeki model, texture, script veya material gibi dosya.
+- **AutoKill** — Tween bitince otomatik silinmesini sağlayan DOTween davranışı.
+- **BindingMode.ToTarget** — Veriyi kaynaktan arayüze taşıyan tek yönlü bağlama modu.
+- **Blackboard** — Shader Graph property'lerinin listelendiği panel.
+- **Blend Distance** — Local Volume etkisinin sınırda yumuşakça karıştığı uzaklık.
+- **blit** — Görüntüyü başka bir çizim hedefine kopyalama veya işleyerek aktarma işlemi.
+- **Bloom** — Parlak bölgelerin çevresine ışık halesi ekleyen post-process efekti.
+- **build** — Projenin oyuncunun çalıştırabileceği çıktıya dönüştürülmüş hali.
+- **Build Profile** — Bir platformun sahne listesi ve build ayarlarını saklayan profil.
+- **Canvas** — uGUI öğelerinin çizildiği kök alan.
+- **Chromatic Aberration** — Renk kanallarını görüntü kenarlarında hafif ayıran lens efekti.
+- **class seçici** — Aynı sınıftaki UI öğelerine ortak stil uygulayan USS kuralı.
+- **color grading** — Görüntünün renk, kontrast ve tonlarını birlikte düzenleme işlemi.
+- **Color Adjustments** — Pozlama, kontrast, filtre, ton ve doygunluk ayarları grubu.
+- **component** — GameObject'e davranış veya özellik ekleyen Unity parçası.
+- **compression** — Build dosyalarının indirme boyutunu azaltan sıkıştırma işlemi.
+- **CreateProperty** — C# özelliğini UI Toolkit bağlama sistemine görünür yapan etiket.
+- **culling** — Kameranın görmediği objeleri çizim listesinden çıkarma.
+- **data binding** — Veri değişince arayüzü otomatik güncelleyen bağlantı.
+- **depth buffer / Z-buffer** — Her pikselde kameraya en yakın yüzeyin uzaklığını tutan tampon.
+- **Depth of Field** — Odak dışındaki alanları bulanıklaştıran post-process efekti.
+- **dissolve** — Bir maskeye göre pikselleri eleyerek erime görünümü üreten efekt.
+- **DOTween** — Unity'de kodla kısa animasyonlar kuran tween kütüphanesi.
+- **DOTween.To** — Getter ve setter üzerinden sayısal bir değeri tween eden yöntem.
+- **draw call** — CPU'nun GPU'ya geometri çizmesi için verdiği komut.
+- **ease** — Tween'in zaman içindeki hız değişimini belirleyen eğri.
+- **emission** — Yüzeyin ışık almadan ürettiği parlak renk.
+- **Film Grain** — Görüntüye ince tanecik ekleyen post-process efekti.
+- **fill-rate** — GPU'nun bir sürede boyayabildiği piksel miktarı.
+- **final blit** — Tamamlanmış görüntüyü son çizim hedefine aktaran adım.
+- **Flexbox** — UI öğelerini satır veya sütunda esnek biçimde dizen yerleşim sistemi.
+- **flex-direction** — Flexbox öğelerinin yatay mı dikey mi dizileceğini belirleyen kural.
+- **flex-grow** — Bir UI öğesinin kalan boşluktan alacağı payı belirleyen değer.
+- **fragment** — Ekrana yazılacak bir piksel adayının renk hesabı.
+- **Frame Debugger** — Bir karenin çizim olaylarını adım adım gösteren Unity aracı.
+- **Fresnel** — Yüzeyi kamera açısına göre kenarlarda daha güçlü gösteren hesap.
+- **full-screen pass** — Ekranın tamamını okuyup yeniden yazan çizim adımı.
+- **getter** — Bir değerin o anki halini okuyan fonksiyon.
+- **Global Volume** — Sahne boyunca kameraya etki eden Volume.
+- **GPU** — Çok sayıda grafik hesabını paralel yapan işlemci.
+- **GPU readback** — GPU verisini CPU tarafına geri okuma işlemi.
+- **HDR** — 1'in üstünde parlaklık değerleri taşıyabilen geniş renk aralığı.
+- **hit flash** — Hasar anında rengi kısa süre değiştiren görsel tepki.
+- **HLSL** — Unity shader'larında kullanılan yüksek seviyeli shader programlama dili.
+- **HUD** — Oyun sırasında can, skor ve görev gibi bilgileri gösteren ekran katmanı.
+- **Injection Point** — Özel çizim pass'inin kare akışında ekleneceği yer.
+- **InOutQuad** — Başta ve sonda yavaş, ortada hızlı ilerleyen ease.
+- **Insert** — Tween'i Sequence içinde belirli bir zamana yerleştiren işlem.
+- **Join** — Tween'i Sequence'teki önceki tween ile aynı anda başlatan işlem.
+- **juice / game feel** — Oyuncu girdisine verilen hareketli, görsel ve işitsel geri bildirim bütünü.
+- **justify-content** — Flexbox öğelerini ana eksende hizalayan ve boşluğu dağıtan kural.
+- **keyword** — Shader içinde bir özelliği açıp kapatan derleme anahtarı.
+- **Kill** — Çalışan tween'i durdurup sistemden kaldırma işlemi.
+- **Lerp** — İki değer arasında 0–1 oranıyla karışım yapan işlem.
+- **Linear** — Baştan sona sabit hız veren ease.
+- **Local Volume** — Belirli bir Collider bölgesinde etki eden Volume.
+- **managed thread** — C# çalışma ortamının yönettiği paralel yürütme iş parçacığı.
+- **Master Stack** — Shader Graph'ın vertex ve fragment çıkışlarını toplayan son bölümü.
+- **material** — Shader ile onun renk, texture ve sayı ayarlarını tutan asset.
+- **material instance** — Yalnız bir Renderer için oluşturulan ayrı material kopyası.
+- **mesh** — Vertex ve üçgenlerden oluşan 3B biçim.
+- **Motion Blur** — Hareketi ardışık görüntüler boyunca bulanıklaştıran efekt.
+- **node** — Shader Graph'ta tek bir matematik veya veri işlemini temsil eden düğüm.
+- **noise** — Düzenli tekrar hissini kıran, sözde rastgele desen.
+- **normal** — Yüzeyin baktığı yönü gösteren vektör.
+- **normal map** — Yüzey geometrisini değiştirmeden küçük yön ayrıntıları veren texture.
+- **offset** — Bir koordinata eklenen kaydırma değeri.
+- **opaque** — Saydam olmayan ve genellikle depth'e yazan yüzey.
+- **opacity** — Bir UI öğesinin görünürlük oranı.
+- **OutBack** — Hedefi kısa süre aşarak geri dönen ease.
+- **OutBounce** — Hedefe gelirken sekme etkisi veren ease.
+- **OutElastic** — Hedef çevresinde yay gibi salınan ease.
+- **overdraw** — Aynı pikselin bir kare içinde birden çok kez boyanması.
+- **Override** — Volume Profile içinde varsayılanı ezen efekt veya parametre.
+- **Panel Settings** — UI Toolkit'in ölçek ve çizim ayarlarını tutan asset.
+- **post process** — Sahne çizildikten sonra tüm görüntüye uygulanan efekt zinciri.
+- **prepass** — Ana çizimden önce depth veya normal verisi hazırlayan geçiş.
+- **Priority** — Birden çok Volume çakıştığında hangisinin öne çıkacağını belirleyen değer.
+- **property** — Material veya kod tarafından değiştirilebilen shader ayarı.
+- **pseudo-class** — UI öğesini hover veya active gibi durumuna göre seçen USS kuralı.
+- **punch scale** — Ölçeği kısa süre itip geri getiren darbe animasyonu.
+- **render pipeline** — Sahnenin hangi çizim adımlarıyla ekrana geldiğini yöneten sistem.
+- **render texture** — GPU'nun yeniden kullanılabilen bir texture'a çizdiği hedef.
+- **Render Graph** — URP çizim pass'lerini planlayan ve gereksiz olanları atan sistem.
+- **Render Graph Viewer** — Render Graph pass ve kaynak ilişkilerini gösteren analiz aracı.
+- **Renderer** — Mesh'i bir material ile sahneye çizen component.
+- **rim** — Objenin kamera açısından görünen kenarlarını vurgulayan parlaklık.
+- **runtime data binding** — Çalışma anındaki C# verisini arayüz özelliğine bağlama sistemi.
+- **Runtime UI** — Oyun çalışırken oyuncunun gördüğü ve kullandığı arayüz.
+- **Scene Depth** — Kameradan görülen opak yüzeylerin uzaklık bilgisini okuyan shader verisi.
+- **Sequence** — Birden çok tween'i sıra ve eşzaman ilişkisiyle yöneten yapı.
+- **SetEase** — Tween'e kullanılacak hız eğrisini veren DOTween çağrısı.
+- **SetLink** — Tween'in ömrünü bir GameObject'in ömrüne bağlayan DOTween çağrısı.
+- **setter** — Yeni bir değeri hedefe yazan fonksiyon.
+- **Setup** — DOTween modüllerini projeye göre etkinleştiren kurulum adımı.
+- **shader** — GPU'da çalışan ve objenin nasıl boyanacağını belirleyen program.
+- **Shader Graph** — Shader işlemlerini düğüm bağlayarak kuran görsel editör.
+- **shader stripping** — Build'de kullanılmayan shader variant'larını çıkarma işlemi.
+- **shader variant** — Keyword birleşimine göre ayrı derlenen shader sürümü.
+- **shadow pass** — Işığın gördüğü yüzeylerden gölge haritası üreten çizim adımı.
+- **shake** — Konumu kısa ve düzensiz değiştirerek sarsıntı üreten animasyon.
+- **Skybox** — Sahnenin uzak arka planını oluşturan gökyüzü çizimi.
+- **Sorting Priority** — Aynı çizim grubundaki material'lerin sırasını etkileyen URP ayarı.
+- **SRP Batcher** — Benzer shader çizimlerini CPU tarafında verimli hazırlayan sistem.
+- **Sub Graph** — Birden çok Shader Graph'ta yeniden kullanılabilen düğüm grubu.
+- **texture** — Yüzeye kaplanan veya shader hesabında veri olarak okunan 2B resim.
+- **threshold** — Bir değerin hangi tarafta kalacağını belirleyen eşik.
+- **Timeline** — Animasyon ve olayları zaman çizelgesinde sıralayan Unity aracı.
+- **timescale** — Oyun zamanının akış hızını belirleyen çarpan.
+- **Tonemapping** — Geniş parlaklık aralığını ekranın gösterebildiği aralığa dönüştürme.
+- **transparent** — Arkasındaki renkle karışan ve genellikle depth'e yazmayan yüzey.
+- **tween** — Bir değeri belirli sürede başlangıçtan hedefe taşıyan animasyon.
+- **uGUI** — Canvas tabanlı yerleşik Unity runtime arayüz sistemi.
+- **UIDocument** — UXML dosyasını oyun içinde gösteren component.
+- **UI Builder** — UXML ve USS dosyalarını görsel olarak düzenleyen Unity penceresi.
+- **UI Toolkit** — Unity'nin web yaklaşımından esinlenen arayüz sistemi.
+- **unscaled update** — Timescale sıfır olsa bile gerçek zamanla ilerleyen güncelleme.
+- **URP** — Unity'nin Universal Render Pipeline adlı çizim sistemi.
+- **USS** — UI Toolkit'in görünüm ve yerleşim kurallarını tutan stil dosyası.
+- **USS transition** — Stil değeri değiştiğinde yumuşak geçiş yapan UI özelliği.
+- **UV** — 3B yüzeyi 2B texture koordinatlarına bağlayan değer çifti.
+- **UXML** — UI öğelerinin yapısını ve iç içe düzenini tutan dosya.
+- **vertex** — Mesh'i oluşturan köşe noktası.
+- **vertical slice** — Oyunun temel kalite hedeflerini küçük bir bölümde birlikte gösteren çalışır örnek.
+- **Vignette** — Ekranın kenarlarını karartan veya renklendiren post-process efekti.
+- **VisualElement** — UI Toolkit'teki bütün arayüz öğelerinin temel türü.
+- **Volume** — Post-process efektlerini ve karışım kurallarını taşıyan component.
+- **Volume Profile** — Volume efekt ayarlarını saklayan asset.
+- **WebGL2** — Unity Web build'lerinin yaygın ve kararlı tarayıcı grafik hedefi.
+- **WebGPU** — Unity 6.3'te deneysel olan yeni tarayıcı grafik arayüzü.
+- **Weight** — Volume etkisini 0 ile 1 arasında çarpan değer.
+- **ZTest** — Pikselin mevcut depth değerine göre görünürlüğünü sınayan işlem.
+- **ZWrite** — Shader'ın depth buffer'a değer yazıp yazmayacağını belirleyen ayar.

@@ -1,0 +1,55 @@
+.menu {
+    flex-grow: 1;
+    align-items: center;
+    justify-content: center;
+    background-color: rgb(18, 20, 28);
+}
+
+.menu__title {
+    font-size: 72px;
+    -unity-font-style: bold;
+    color: rgb(255, 214, 102);
+    margin-bottom: 4px;
+}
+
+.menu__subtitle {
+    font-size: 22px;
+    color: rgb(170, 176, 196);
+    margin-bottom: 32px;
+}
+
+.menu__list {
+    width: 560px;
+}
+
+.menu-button {
+    height: 56px;
+    margin: 6px 0;
+    padding-left: 20px;
+    font-size: 24px;
+    -unity-text-align: middle-left;
+    border-width: 0;
+    border-radius: 8px;
+    background-color: rgb(40, 44, 60);
+    color: rgb(235, 238, 245);
+    transition-property: background-color, color, translate, scale;
+    transition-duration: 0.15s;
+    transition-timing-function: ease-out;
+}
+
+.menu-button:hover,
+.menu-button:focus {
+    background-color: rgb(255, 214, 102);
+    color: rgb(20, 20, 28);
+    translate: 8px 0;
+}
+
+.menu-button:active {
+    scale: 0.97 0.97;
+}
+
+.menu__hint {
+    margin-top: 24px;
+    font-size: 18px;
+    color: rgb(120, 126, 146);
+}

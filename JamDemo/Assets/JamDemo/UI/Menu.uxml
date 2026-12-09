@@ -1,0 +1,9 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Menu.uss" />
+    <ui:VisualElement name="menu-root" class="menu">
+        <ui:Label text="JAM DEMO" class="menu__title" />
+        <ui:Label text="Unity 6.3 · URP · Input System · UI Toolkit · DOTween" class="menu__subtitle" />
+        <ui:VisualElement name="scene-list" class="menu__list" />
+        <ui:Label text="Demo sahnelerinde ESC: menü" class="menu__hint" />
+    </ui:VisualElement>
+</ui:UXML>

@@ -1,0 +1,31 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" editor-extension-mode="False">
+    <Style src="Hud.uss" />
+    <ui:VisualElement name="hud-root" class="hud" picking-mode="Ignore">
+        <ui:VisualElement class="top-bar" picking-mode="Ignore">
+            <ui:VisualElement class="health" picking-mode="Ignore">
+                <ui:Label text="CAN" class="health__label" picking-mode="Ignore" />
+                <ui:VisualElement name="health-bar" class="health__bar" picking-mode="Ignore">
+                    <ui:VisualElement name="health-fill" class="health__fill" picking-mode="Ignore" />
+                </ui:VisualElement>
+            </ui:VisualElement>
+            <ui:VisualElement class="score-box" picking-mode="Ignore">
+                <ui:Label text="SKOR" class="score-box__caption" picking-mode="Ignore" />
+                <ui:Label name="score" text="0" class="score-box__value" picking-mode="Ignore" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+
+        <ui:VisualElement class="toast-layer" picking-mode="Ignore">
+            <ui:Label name="toast" text="" class="toast" picking-mode="Ignore" />
+        </ui:VisualElement>
+
+        <ui:Label text="H: hasar   K: puan   P: duraklat   ESC: menü" class="hint" picking-mode="Ignore" />
+
+        <ui:VisualElement name="pause" class="pause">
+            <ui:VisualElement class="pause__panel">
+                <ui:Label text="DURAKLATILDI" class="pause__title" />
+                <ui:Button name="resume" text="Devam" class="btn" />
+                <ui:Button name="menu" text="Menü" class="btn btn--secondary" />
+            </ui:VisualElement>
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

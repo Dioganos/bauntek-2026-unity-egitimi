@@ -1,0 +1,95 @@
+/* Demo sahnelerinin ortak ekran yazıları: ipucu kutusu, durum HUD'u, juice skoru, tween demosu. */
+.overlay {
+    position: absolute;
+    left: 16px;
+    top: 16px;
+    max-width: 640px;
+    padding: 10px 14px;
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.overlay__title {
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(255, 214, 102);
+}
+
+.overlay__hints {
+    margin-top: 4px;
+    font-size: 17px;
+    color: rgb(225, 225, 225);
+    white-space: normal;
+}
+
+.overlay__status {
+    margin-top: 6px;
+    font-size: 17px;
+    color: rgb(140, 220, 255);
+}
+
+.status {
+    position: absolute;
+    right: 16px;
+    top: 16px;
+    padding: 10px 14px;
+    font-size: 24px;
+    -unity-font-style: bold;
+    color: rgb(255, 255, 255);
+    border-radius: 6px;
+    background-color: rgba(0, 0, 0, 0.55);
+}
+
+.juice-hud {
+    position: absolute;
+    top: 20px;
+    left: 0;
+    right: 0;
+    align-items: center;
+}
+
+.juice-hud__caption {
+    font-size: 18px;
+    color: rgb(220, 220, 220);
+}
+
+.juice-hud__score {
+    font-size: 64px;
+    -unity-font-style: bold;
+    color: rgb(255, 214, 102);
+}
+
+.tween-lane {
+    position: absolute;
+    left: 40px;
+    bottom: 40px;
+    width: 640px;
+    padding: 12px;
+    border-radius: 8px;
+    background-color: rgba(0, 0, 0, 0.45);
+}
+
+.tween-card {
+    width: 180px;
+    padding: 10px;
+    font-size: 20px;
+    -unity-font-style: bold;
+    -unity-text-align: middle-center;
+    color: rgb(20, 20, 28);
+    border-radius: 8px;
+    background-color: rgb(255, 214, 102);
+}
+
+.tween-bar {
+    height: 14px;
+    margin-top: 10px;
+    border-radius: 7px;
+    background-color: rgba(255, 255, 255, 0.15);
+    overflow: hidden;
+}
+
+.tween-bar__fill {
+    width: 0;
+    height: 100%;
+    background-color: rgb(120, 220, 255);
+}

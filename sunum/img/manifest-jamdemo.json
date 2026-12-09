@@ -1,0 +1,190 @@
+[
+    {
+        "file":  "img/jamdemo/01_component_genel.png",
+        "scene":  "01_ComponentMantigi",
+        "state":  "Genel görünüm: oyuncu, diken, düşmanlar, plaka-kapı, coin",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/02_ui_hud.png",
+        "scene":  "02_UIToolkit",
+        "state":  "HUD: can barı, skor, toast",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/02_ui_pause.png",
+        "scene":  "02_UIToolkit",
+        "state":  "Duraklatma menüsü açık",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/03_dotween_ease_race.png",
+        "scene":  "03_DOTween",
+        "state":  "Ease yarışı ortası (Linear, InOutQuad, OutBack, OutElastic, OutBounce)",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/03_dotween_sandik.jpg",
+        "scene":  "03_DOTween",
+        "state":  "Sequence: sandık açılırken (yakın plan)",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/flip_ease_race.png",
+        "scene":  "03_DOTween",
+        "state":  "Ease yarışı baştan sona (5 ease)",
+        "kind":  "flipbook",
+        "frames":  36,
+        "fps":  20,
+        "width":  800,
+        "height":  450,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/flip_dissolve.png",
+        "scene":  "04_Shader",
+        "state":  "Dissolve 0→1 (HLSL ve Shader Graph yan yana)",
+        "kind":  "flipbook",
+        "frames":  30,
+        "fps":  20,
+        "width":  800,
+        "height":  450,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/05_post_kapali.png",
+        "scene":  "05_PostProcess",
+        "state":  "Global Volume override\u0027ları kapalı",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/05_post_acik.jpg",
+        "scene":  "05_PostProcess",
+        "state":  "Bloom, Vignette, Color Adjustments, Tonemapping, Film Grain, Chromatic Aberration açık",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/05_post_local_volume.jpg",
+        "scene":  "05_PostProcess",
+        "state":  "Oyuncu mavi Local Volume içinde (global efektler açık)",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/06_juice_kapali.png",
+        "scene":  "06_JuiceAcKapa",
+        "state":  "Juice kapalı: toplamadan 0.1 sn sonra",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/06_juice_acik.jpg",
+        "scene":  "06_JuiceAcKapa",
+        "state":  "Juice açık: toplamadan 0.1 sn sonra",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/flip_juice_toplama.jpg",
+        "scene":  "06_JuiceAcKapa",
+        "state":  "Juice açık: tek orb toplama anı",
+        "kind":  "flipbook",
+        "frames":  30,
+        "fps":  30,
+        "width":  800,
+        "height":  450,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/04_shader_hepsi.jpg",
+        "scene":  "04_Shader",
+        "state":  "Tüm efektler yan yana; dissolve yarıda, hit flash sönerken",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/04_shader_su.jpg",
+        "scene":  "04_Shader",
+        "state":  "Su yakın plan: vertex dalgası, kayan normaller, kıyı köpüğü (Scene Depth), Fresnel",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/flip_su.jpg",
+        "scene":  "04_Shader",
+        "state":  "Su: dalga ve köpük hareketi (1.8 sn)",
+        "kind":  "flipbook",
+        "frames":  36,
+        "fps":  20,
+        "width":  800,
+        "height":  450,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/07_animasyon_cekic.png",
+        "scene":  "07_Animasyon",
+        "state":  "Animation Event: çekiç örse vurduğu an (ses, parçacık, kamera sarsıntısı); solda Keyframe küp",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/08_karakter_humanoid_generic.png",
+        "scene":  "08_Karakter",
+        "state":  "Humanoid (iki gövde, aynı Walk klibi: Retargeting) ve Generic köpek yan yana",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    }
+]

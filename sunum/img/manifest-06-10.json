@@ -1,0 +1,205 @@
+[
+  {
+    "mdFile": "06-unity-ai.md",
+    "slideTitle": "MCP: AI'a araç takan ortak fiş",
+    "image": "img/gen/mcp.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: a chunky power-strip style hub in the center with three plugs going left to a small robot head (the AI client), and right to a game editor window icon containing a cube. Crisp pixel-art, deep navy blue background, bright yellow and light green accents, no text.",
+    "placement": "side"
+  },
+  {
+    "mdFile": "06-unity-ai.md",
+    "slideTitle": "Vaka: AI doğru dili, yanlış Unity'yi konuşuyor",
+    "image": "img/web/unity-Console.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/Console",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Unity Manual (6000.0), Console window",
+    "placement": "bottom"
+  },
+  {
+    "mdFile": "06-unity-ai.md",
+    "slideTitle": "Vaka: kod çalıştı, proje dağıldı",
+    "image": "img/gen/shader.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: a simple 3D cube and sphere rendered in flat magenta pink (the classic missing-shader look) on the left, the same shapes in correct yellow and light green on the right, a small broken-chain icon between them. Crisp pixel-art, deep navy blue background, no text.",
+    "placement": "side"
+  },
+  {
+    "mdFile": "07-yapim-surecleri.md",
+    "slideTitle": "Jam dili: fikirden oynanışa",
+    "image": "img/web/kenney-prototype-sample.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://kenney.nl/assets/prototype-textures",
+    "license": "CC0 1.0",
+    "attribution": "Kenney (kenney.nl), Prototype Textures; atıf zorunlu değil, gönüllü",
+    "placement": "side"
+  },
+  {
+    "mdFile": "08-unity.md",
+    "slideTitle": "Editörde nereye bakıyorum?",
+    "image": "jamdemo:component-sahnesi-genel",
+    "kind": "screenshot",
+    "sourceUrl": "",
+    "license": "Kendi demo projemiz",
+    "attribution": "Gerekmiyor",
+    "placement": "side"
+  },
+  {
+    "mdFile": "08-unity.md",
+    "slideTitle": "GameObject + Component + Transform",
+    "image": "img/web/unity-RigidBodyGO1.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/UsingComponents",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Unity Manual (6000.0), Introduction to components",
+    "placement": "side"
+  },
+  {
+    "mdFile": "08-unity.md",
+    "slideTitle": "Prefab: yirmi kopyayı bir kez düzelt",
+    "image": "img/web/unity-prefab-workflow.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/CreatingPrefabs",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Unity Manual (6000.0), Create prefab assets",
+    "placement": "bottom"
+  },
+  {
+    "mdFile": "08-unity.md",
+    "slideTitle": "Paket nereden geliyor?",
+    "image": "img/web/unity-upm-ui.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity.com/en-us/engine/6000.0/manual/upm-ui",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Unity Manual (6000.0), Package Manager window",
+    "placement": "side"
+  },
+  {
+    "mdFile": "08-unity.md",
+    "slideTitle": "Built-in, URP, HDRP",
+    "image": "img/web/unity-urp-overview.jpg",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity3d.com/6000.2/Documentation/Manual/urp/urp-introduction.html",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Unity Manual (6000.2), Universal Render Pipeline introduction",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Bir arayüzün üç parçası",
+    "image": "img/web/unity-uibuilder.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity3d.com/6000.2/Documentation/Manual/UIB-interface-overview.html",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Unity Manual (6000.2), UI Builder interface overview",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Demo: menüden HUD'a",
+    "image": "jamdemo:ui-toolkit-hud-ve-duraklatma-menusu",
+    "kind": "screenshot",
+    "sourceUrl": "",
+    "license": "Kendi demo projemiz",
+    "attribution": "Gerekmiyor",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Ease laboratuvarı",
+    "image": "jamdemo:dotween-ease-yarisi",
+    "kind": "gif",
+    "sourceUrl": "",
+    "license": "Kendi demo projemiz",
+    "attribution": "Gerekmiyor",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Vaka: vuruş hissi yok",
+    "image": "jamdemo:juice-kapali-acik",
+    "kind": "gif",
+    "sourceUrl": "",
+    "license": "Kendi demo projemiz",
+    "attribution": "Gerekmiyor",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Demo: eğriden sandığa, sandıktan oyuna",
+    "image": "jamdemo:dotween-sandik-acilisi",
+    "kind": "screenshot",
+    "sourceUrl": "",
+    "license": "Kendi demo projemiz",
+    "attribution": "Gerekmiyor",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Kod mu, Shader Graph mı?",
+    "image": "img/web/unity-shadergraph.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity3d.com/Packages/com.unity.shadergraph@17.0/manual/Shader-Graph-Window.html",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Shader Graph package manual 17.0, Shader Graph Window",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Dissolve laboratuvarı",
+    "image": "jamdemo:shader-efektleri-yan-yana",
+    "kind": "gif",
+    "sourceUrl": "",
+    "license": "Kendi demo projemiz",
+    "attribution": "Gerekmiyor",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Volume dili",
+    "image": "img/web/unity-post-proc-as-volume-override.png",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity3d.com/6000.0/Documentation/Manual/urp/Volumes.html",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Unity Manual (6000.0), Volumes in URP",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Demo: Global, Local ve hasar darbesi",
+    "image": "jamdemo:post-process-kapali-acik-ve-mavi-local-volume",
+    "kind": "screenshot",
+    "sourceUrl": "",
+    "license": "Kendi demo projemiz",
+    "attribution": "Gerekmiyor",
+    "placement": "side"
+  },
+  {
+    "mdFile": "09-teknik-konular.md",
+    "slideTitle": "Demo: Frame Debugger ile kareyi durdur",
+    "image": "img/web/unity-frame-debugger-window.jpg",
+    "kind": "screenshot",
+    "sourceUrl": "https://docs.unity3d.com/6000.0/Documentation/Manual/frame-debugger-window.html",
+    "license": "Unity resmi doküman görseli, eğitim amaçlı kullanım (telif Unity Technologies)",
+    "attribution": "Unity Technologies, Unity Manual (6000.0), Frame Debugger window",
+    "placement": "side"
+  },
+  {
+    "mdFile": "10-kapanis.md",
+    "slideTitle": "Bir sonraki adım: küçük bir dikey dilim",
+    "image": "img/gen/dilim.jpg",
+    "kind": "illustration",
+    "sourceUrl": "",
+    "license": "AI üretimi (Codex)",
+    "attribution": "Gerekmiyor",
+    "prompt": "Pixel-art illustration, 16:9: a small vertical slice of a game shown like a cut-through slice of cake: one short level strip with a player character, a coin, a goal flag and a tiny HUD bar; warm and encouraging. Crisp pixel-art, deep navy blue background, bright yellow and light green accents, no text.",
+    "placement": "side"
+  }
+]
