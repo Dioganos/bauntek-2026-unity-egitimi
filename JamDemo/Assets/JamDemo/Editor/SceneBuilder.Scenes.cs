@@ -278,6 +278,10 @@ namespace JamDemo.EditorTools
             var hud = doc.gameObject.AddComponent<HudController>();
             Set(hud, "health", health);
             Set(hud, "score", score);
+            // Hud.uxml bu asset'e GUID ile bağlı; Generated dışında durur, üretimde silinmez.
+            var hudData = AssetDatabase.LoadAssetAtPath<HudData>(UiDir + "/HudData.asset");
+            if (hudData == null) throw new System.InvalidOperationException($"{UiDir}/HudData.asset bulunamadı");
+            Set(hud, "data", hudData);
 
             var keys = systems.AddComponent<HudDebugKeys>();
             Set(keys, "health", health);
@@ -482,8 +486,20 @@ namespace JamDemo.EditorTools
             var scrollCube = Prim(PrimitiveType.Cube, "Cube", scrollRoot, new Vector3(0f, 1.4f, 0f), Vector3.one * 1.3f, scrollMat);
             scrollCube.transform.localRotation = Quaternion.Euler(0f, 30f, 0f);
 
-            var flagRoot = Pedestal("FlagWave", NextX(), "Vertex Wave");
-            BuildFlag(flagRoot, flagMat, pedestalMat);
+            // Aynı material, iki farklı yoğunlukta mesh: vertex wave yalnız var olan vertex'leri oynatır.
+            var denseFlag = CreateGridMesh("FlagGrid_64x32", FlagWidth, FlagHeight, 64, 32);
+            var sparseFlag = CreateGridMesh("FlagGrid_1x1", FlagWidth, FlagHeight, 1, 1);
+            float flagX = NextX();
+            var flagRoot = Pedestal("FlagWave", flagX, "Vertex Wave");
+            BuildFlag(flagRoot, flagMat, pedestalMat, denseFlag, 2.3f, 2.85f);
+            Label3D($"{denseFlag.vertexCount} verts", flagRoot, new Vector3(0f, 3.1f, 0f), 0.25f);
+
+            var sparseRoot = Group("FlagWave_LowVertex", demos);
+            sparseRoot.localPosition = new Vector3(flagX, 0f, 3f);
+            BuildFlag(sparseRoot, flagMat, pedestalMat, sparseFlag, 4f, 4.6f);
+            Label3D($"{sparseFlag.vertexCount} verts", sparseRoot, new Vector3(0f, 4.85f, 0f), 0.25f);
+
+            BuildTransparentSorting(demos, new Vector3(0f, 0f, 3f));
 
             var flashRoot = Pedestal("HitFlash", NextX(), "Hit Flash\n(tıkla)");
             var flashCube = Prim(PrimitiveType.Cube, "Cube", flashRoot, new Vector3(0f, 1.4f, 0f), Vector3.one * 1.3f, flashMat);
@@ -492,7 +508,7 @@ namespace JamDemo.EditorTools
             Set(spin, "degreesPerSecond", new Vector3(0f, 30f, 0f));
 
             var ui = Group("UI");
-            CreateOverlay(ui, "04 · Shader (URP HLSL)", "D: dissolve oynat   A: otomatik\nTıkla: hit flash\nESC: menü");
+            CreateOverlay(ui, "04 · Shader (URP HLSL)", "D: dissolve oynat   A: otomatik\nTıkla: hit flash\nS: saydam sıralamayı düzelt (Sorting Priority)\nESC: menü");
 
             return SaveScene(scene, "04_Shader");
         }
@@ -578,24 +594,80 @@ namespace JamDemo.EditorTools
             return mesh;
         }
 
-        static void BuildFlag(Transform root, Material flagMat, Material poleMat)
+        const float FlagWidth = 1.8f, FlagHeight = 1.1f;
+
+        /// <summary>Izgara mesh'li bayrak. clothY: kumaş merkezi, poleTop: direğin üst ucu (yerel Y).</summary>
+        static void BuildFlag(Transform root, Material flagMat, Material poleMat, Mesh mesh, float clothY, float poleTop)
         {
-            var cloth = Prim(PrimitiveType.Plane, "Cloth", root, Vector3.zero, new Vector3(0.18f, 1f, 0.11f), flagMat, collider: false);
+            var cloth = new GameObject("Cloth");
+            cloth.transform.SetParent(root, false);
+            cloth.transform.localPosition = new Vector3(0f, clothY, 0f);
+            // Izgara XZ düzleminde, normal +Y; -90° X ile kameraya döner. Dalga yerel Y'de (kumaşın normali).
             cloth.transform.localRotation = Quaternion.Euler(-90f, 0f, 0f);
+            cloth.AddComponent<MeshFilter>().sharedMesh = mesh;
+            cloth.AddComponent<MeshRenderer>().sharedMaterial = flagMat;
 
-            // Shader uv.x = 0 kenarını sabit tutar; direği o kenara koy.
-            var mesh = cloth.GetComponent<MeshFilter>().sharedMesh;
-            var uvs = mesh.uv;
-            var vertices = mesh.vertices;
-            int pinIndex = 0;
-            for (int i = 1; i < uvs.Length; i++)
-                if (uvs[i].x < uvs[pinIndex].x) pinIndex = i;
-            float pinSide = Mathf.Sign(vertices[pinIndex].x);
-            float halfWidth = 5f * 0.18f;
+            // Shader uv.x = 0 kenarını sabit tutar; CreateGridMesh'te o kenar -X'te. Direği oraya koy.
+            float poleX = -FlagWidth * 0.5f;
+            float poleBottom = 0.2f;
+            float halfLength = (poleTop - poleBottom) * 0.5f;
+            Prim(PrimitiveType.Cylinder, "Pole", root, new Vector3(poleX, poleBottom + halfLength, 0f), new Vector3(0.08f, halfLength, 0.08f), poleMat, collider: false);
+        }
 
-            cloth.transform.localPosition = new Vector3(0f, 2.3f, 0f);
-            float poleX = pinSide * halfWidth;
-            Prim(PrimitiveType.Cylinder, "Pole", root, new Vector3(poleX, 1.5f, 0f), new Vector3(0.08f, 1.3f, 0.08f), poleMat, collider: false);
+        // ---- Saydam sıralama vakası (Frame Debugger demosu) ----
+
+        static void BuildTransparentSorting(Transform parent, Vector3 position)
+        {
+            var root = Group("TransparentSorting", parent);
+            root.localPosition = position;
+
+            // Üç ayrı shader varyantı (Premultiply / Emission / düz): SRP Batcher birleştirmez,
+            // Frame Debugger'da her biri ayrı draw call olarak görünür.
+            var glassMat = TransparentMat("Transparent_Glass", new Color(0.25f, 0.65f, 1f, 0.45f), premultiply: true);
+            var coreMat = TransparentMat("Transparent_Core", new Color(1f, 0.3f, 0.2f, 0.85f), emission: new Color(0.6f, 0.12f, 0.05f));
+            var orbMat = TransparentMat("Transparent_Orb", new Color(1f, 0.85f, 0.2f, 0.85f));
+
+            // Kutu döner; içteki küreler kutu merkezinin önüne geçince sıralama hatası görünür.
+            var spinRoot = Group("Spin", root);
+            spinRoot.localPosition = new Vector3(0f, 3.8f, 0f);
+            var spinner = spinRoot.gameObject.AddComponent<Spinner>();
+            Set(spinner, "degreesPerSecond", new Vector3(0f, 35f, 0f));
+            Set(spinner, "space", Space.Self);
+
+            var glass = Prim(PrimitiveType.Cube, "Glass", spinRoot, Vector3.zero, Vector3.one * 1.6f, glassMat, collider: false);
+            var core = Prim(PrimitiveType.Sphere, "Core", spinRoot, new Vector3(0.42f, 0f, 0f), Vector3.one * 0.6f, coreMat, collider: false);
+            var orb = Prim(PrimitiveType.Sphere, "Orb", spinRoot, new Vector3(-0.42f, 0f, 0f), Vector3.one * 0.6f, orbMat, collider: false);
+            foreach (var go in new[] { glass, core, orb })
+                go.GetComponent<Renderer>().shadowCastingMode = ShadowCastingMode.Off;
+
+            Label3D("Transparent sorting", root, new Vector3(0f, 5.3f, 0f), 0.3f);
+            var status = Label3D("Sorting Priority 0", root, new Vector3(0f, 4.95f, 0f), 0.22f, new Color(1f, 0.85f, 0.4f));
+
+            var demo = root.gameObject.AddComponent<TransparentSortingDemo>();
+            Set(demo, "innerRenderers", new Object[] { core.GetComponent<Renderer>(), orb.GetComponent<Renderer>() });
+            Set(demo, "statusLabel", status);
+        }
+
+        /// <summary>URP Lit, Surface Type = Transparent. Material Inspector'daki ayarların koddaki karşılığı.</summary>
+        static Material TransparentMat(string name, Color color, bool premultiply = false, Color? emission = null)
+        {
+            var mat = LitMat(name, color, 0.8f, emission);
+            mat.SetFloat("_Surface", 1f);
+            mat.SetFloat("_Blend", premultiply ? 1f : 0f);
+            mat.SetFloat("_SrcBlend", (float)(premultiply ? BlendMode.One : BlendMode.SrcAlpha));
+            mat.SetFloat("_DstBlend", (float)BlendMode.OneMinusSrcAlpha);
+            mat.SetFloat("_SrcBlendAlpha", (float)BlendMode.One);
+            mat.SetFloat("_DstBlendAlpha", (float)BlendMode.OneMinusSrcAlpha);
+            mat.SetFloat("_ZWrite", 0f);
+            mat.SetFloat("_QueueOffset", 0f);
+            mat.SetOverrideTag("RenderType", "Transparent");
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            if (premultiply) mat.EnableKeyword("_ALPHAPREMULTIPLY_ON");
+            mat.SetShaderPassEnabled("DepthOnly", false);
+            mat.SetShaderPassEnabled("ShadowCaster", false);
+            mat.renderQueue = (int)RenderQueue.Transparent;
+            EditorUtility.SetDirty(mat);
+            return mat;
         }
 
         // ======================= 05_PostProcess =======================

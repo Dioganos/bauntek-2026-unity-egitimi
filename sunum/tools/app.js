@@ -121,7 +121,7 @@
       s.style.removeProperty('--lg');
       s.style.removeProperty('--figk');
       // alttaki ya da metin sütunundaki görsel de metinle birlikte küçülür
-      var flowFig = !!$('.sbody.fb>.fig,.sbody.noMain>.fig,.textcol>.fig', s);
+      var flowFig = !!$('.sbody.fb>.fig,.sbody.noMain>.fig,.textcol>.fig,.sbody.fs>.fig.multi', s);
       while (textOverflow(s) && f > MIN_FS && guard++ < 40) {
         f = Math.round((f - 0.03) * 100) / 100;
         s.style.setProperty('--fs', String(f));

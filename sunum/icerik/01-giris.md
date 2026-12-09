@@ -40,7 +40,7 @@ süre: 2
 **Etkileşim:** Soruları tek tek göster ve el kaldırma anketi yap.
 
 **Konuşmacı notu:**
-Bu bir seviye testi değil. Odadaki deneyimi görünür kıl. El kaldırmayanları işaret etme veya konuşmaya zorlama.
+Bu bir seviye testi değil. Odadaki deneyimi görünür kıl. UI (User Interface, kullanıcı arayüzü) üretimini bu başlıkta kısaca açıkla. El kaldırmayanları işaret etme veya konuşmaya zorlama.
 
 ---
 ## Bugünün haritası

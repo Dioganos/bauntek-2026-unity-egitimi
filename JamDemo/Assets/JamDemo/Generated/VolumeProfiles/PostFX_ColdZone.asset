@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!114 &-8174332290212674600
+--- !u!114 &-2588985810103931293
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}
@@ -41,9 +41,9 @@ MonoBehaviour:
   m_Name: PostFX_ColdZone
   m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.VolumeProfile
   components:
-  - {fileID: -8174332290212674600}
-  - {fileID: 2317073167057945193}
---- !u!114 &2317073167057945193
+  - {fileID: -2588985810103931293}
+  - {fileID: 4971996255722821364}
+--- !u!114 &4971996255722821364
 MonoBehaviour:
   m_ObjectHideFlags: 3
   m_CorrespondingSourceObject: {fileID: 0}

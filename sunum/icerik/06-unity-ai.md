@@ -36,12 +36,12 @@ ek: evet
 
 ```powershell
 $u = "<Unity.exe yolu>"
-& $u -batchmode -nographics -quit -projectPath ".\JamDemo" -buildTarget win64 -executeMethod BuildScript.BuildWindows -logFile ".\build-windows.log"
+& $u -batchmode -nographics -quit -projectPath ".\JamDemo" -buildTarget win64 -executeMethod JamDemo.EditorTools.BuildScript.BuildWindows -logFile ".\build-windows.log"
 & $u -batchmode -projectPath ".\JamDemo" -runTests -testPlatform EditMode -testResults ".\test-results.xml" -logFile ".\test.log"
 ```
 
-- İlk komut, projedeki `BuildScript.BuildWindows` metodunu çalıştırır.
-- İkinci komut, EditMode testlerini çalıştırır ve sonucu XML dosyasına yazar.
+- İlk komut, projedeki `JamDemo.EditorTools.BuildScript.BuildWindows` metodunu çalıştırır.
+- İkinci komut, EditMode testlerini çalıştırır ve sonucu XML (Extensible Markup Language, genişletilebilir işaretleme dili) dosyasına yazar.
 - `Unity.exe` yolunu ve proje metodunu kendi ortamına göre değiştir.
 
 **Konuşmacı notu:**
@@ -71,7 +71,7 @@ tür: anlatım
 süre: 2
 
 - Komutu ezberlemek yerine işi, sınırı ve beklenen sonucu tarif et.
-- Bu sunumun demo projesini bir AI ajanı URP şablonundan oluşturdu.
+- Bu sunumun demo projesini bir AI ajanı URP (Universal Render Pipeline, evrensel görüntü oluşturma hattı) şablonundan oluşturdu.
 - Ajan sahneleri kodla üretti. DOTween'i kurdu. Testleri ve Windows/Web build'lerini kontrol etti.
 - Demo ekran görüntülerini projenin bir kopyasında komut satırından çekti.
 - İnsan yalnız istedi ve sonucu kontrol etti.

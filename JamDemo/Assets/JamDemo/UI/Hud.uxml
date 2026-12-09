@@ -20,6 +20,27 @@
 
         <ui:Label text="H: hasar   K: puan   P: duraklat   ESC: menü" class="hint" picking-mode="Ignore" />
 
+        <!-- Runtime data binding: Label.text kod yazmadan HudData asset'inden gelir. -->
+        <ui:VisualElement name="binding-panel" class="binding-panel" picking-mode="Ignore" data-source="project://database/Assets/JamDemo/UI/HudData.asset?fileID=11400000&amp;guid=8e4a2c6f1d3b4e7a9c0f5b2d6a8e1c47&amp;type=2#HudData">
+            <ui:Label text="DATA BINDING" class="binding-panel__title" picking-mode="Ignore" />
+            <ui:VisualElement class="binding-panel__row" picking-mode="Ignore">
+                <ui:Label text="Health" class="binding-panel__key" picking-mode="Ignore" />
+                <ui:Label name="bound-health" text="-" class="binding-panel__value" picking-mode="Ignore">
+                    <Bindings>
+                        <ui:DataBinding property="text" data-source-path="Health" binding-mode="ToTarget" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+            <ui:VisualElement class="binding-panel__row" picking-mode="Ignore">
+                <ui:Label text="Score" class="binding-panel__key" picking-mode="Ignore" />
+                <ui:Label name="bound-score" text="-" class="binding-panel__value" picking-mode="Ignore">
+                    <Bindings>
+                        <ui:DataBinding property="text" data-source-path="Score" binding-mode="ToTarget" />
+                    </Bindings>
+                </ui:Label>
+            </ui:VisualElement>
+        </ui:VisualElement>
+
         <ui:VisualElement name="pause" class="pause">
             <ui:VisualElement class="pause__panel">
                 <ui:Label text="DURAKLATILDI" class="pause__title" />

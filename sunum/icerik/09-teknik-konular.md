@@ -1,7 +1,7 @@
 # BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
 
 ---
-## UI Toolkit, DOTween, Shader, Post Process
+## UI Toolkit
 tür: bölüm
 süre: 2
 
@@ -23,8 +23,8 @@ süre: 2
 tür: terimler
 süre: 3
 
-- UXML yapısını **Window > UI Toolkit > UI Builder** ile aç; öğeler **Hierarchy** panelinde görünür.
-- USS seçicileri **StyleSheets** panelinde görünür; seçili öğenin ayarları **Inspector** panelinde değişir.
+- UXML (Unity Extensible Markup Language, Unity genişletilebilir işaretleme dili) yapısını **Window > UI Toolkit > UI Builder** ile aç; öğeler **Hierarchy** panelinde görünür.
+- USS (Unity Style Sheet, Unity stil dosyası) seçicileri **StyleSheets** panelinde görünür; seçili öğenin ayarları **Inspector** panelinde değişir.
 - C# davranışı taşır; UIDocument için **Source Asset**, **Panel Settings** ve **Sort Order** alanlarını doldur.
 
 **Terimler**
@@ -81,7 +81,7 @@ süre: 3
 | İhtiyaç | Daha uygun başlangıç |
 |---|---|
 | Menü, ayarlar, envanter, ortak stil | UI Toolkit |
-| Hızlı HUD, Inspector'dan olay bağlama | uGUI |
+| Hızlı HUD, Inspector'dan olay bağlama | Unity UI (uGUI, Canvas tabanlı kullanıcı arayüzü) |
 | Flexbox ve runtime data binding | UI Toolkit |
 | Animation Clip veya Timeline bağlantısı | uGUI |
 
@@ -274,7 +274,7 @@ süre: 2
 # BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
 
 ---
-## UI Toolkit, DOTween, Shader, Post Process
+## DOTween
 tür: bölüm
 süre: 3
 
@@ -463,7 +463,7 @@ Bu listeyi hata mesajı ezberi gibi değil, ömür ve zaman yönetimi olarak top
 # BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
 
 ---
-## UI Toolkit, DOTween, Shader, Post Process
+## Shader
 tür: bölüm
 süre: 3
 
@@ -509,7 +509,7 @@ ek: evet
 
 - Vertex aşaması noktaların ekrandaki yerini hesaplar.
 - Fragment aşaması piksellerin rengini hesaplar.
-- UV, 3B yüzeyde 2B texture'ın nereye oturduğunu söyler.
+- UV (U ve V doku eksenleri, iki boyutlu doku koordinatları), 3B yüzeyde 2B texture'ın nereye oturduğunu söyler.
 - Normal, yüzeyin baktığı yönü ışık hesabına verir.
 - Alpha görünürlüğü, emission kendi ışığını belirler.
 
@@ -532,7 +532,7 @@ ek: evet
 
 | Yol | Gücü | Bedeli |
 |---|---|---|
-| HLSL | Tam kontrol, açık hesap | Sözdizimi ve render bilgisi ister |
+| HLSL (High-Level Shading Language, yüksek seviyeli gölgelendirme dili) | Tam kontrol, açık hesap | Sözdizimi ve render bilgisi ister |
 | Shader Graph | Düğümle hızlı deneme | Büyük graph okunamaz hale gelebilir |
 
 - İki yol da sonunda GPU'nun çalıştıracağı shader üretir.
@@ -573,14 +573,14 @@ Her deseni bir “girdi → işlem → çıktı” zinciri olarak okut. Dissolve
 ## Su: dört küçük hareketi birleştir
 tür: anlatım
 süre: 4
-ek: evet
 
+- Demo projesindeki su, elle yazılmış HLSL shader kullanır.
 - Vertex wave, mesh noktalarını hareket ettirerek su yüzeyini dalgalandırır.
 - Kayan normal map, yüzeyi hareketli ve kırışık gösterir.
 - Scene Depth, kıyıya yakın piksellerde köpük maskesi üretir.
 - Fresnel, kameraya eğik bakan kenarları parlatır.
 - URP Asset'te Depth Texture köpük için açılır; Opaque Texture sahne rengini okuyan kırılma için açılır.
-- Production Ready Shaders sample'ındaki göl, gölet, dere ve şelale suları başlangıç noktasıdır.
+- Shader Graph karşılığı, Package Manager > Shader Graph > Samples içindeki Production Ready Shaders örneğidir.
 
 **Terimler**
 - **Scene Depth** — kameradan görülen opak yüzeylerin uzaklık bilgisini okuyan shader verisi.
@@ -590,7 +590,7 @@ ek: evet
 **Demo:** `JamDemo/04_Shader` sahnesinde vertex dalgasını, kayan normal'i, kıyı köpüğünü ve Fresnel kenar parlamasını sırayla aç.
 
 **Konuşmacı notu:**
-Önce dört katkıyı tek tek kapatıp aç. Kıyı köpüğünün su ile opak yüzey arasındaki derinlik farkından geldiğini göster. Opaque Texture yalnız sahne rengini okuyan kırılma eklenirse gerekir. Node adlarını ve URP Asset ayarlarını dersten önce editörde dene.
+Önce HLSL shader'daki dört katkıyı tek tek kapatıp aç. Kıyı köpüğünün su ile opak yüzey arasındaki derinlik farkından geldiğini göster. Opaque Texture yalnız sahne rengini okuyan kırılma için gerekir. Production Ready Shaders örneğini derste canlı içe aktar. Örnek projede hazır değildir.
 
 ---
 ## Dissolve laboratuvarı
@@ -621,7 +621,7 @@ Kod, material içindeki `_FlashAmount` property değerini değiştirerek hit fla
 
 **Terimler**
 - **Renderer** — mesh'i bir material ile sahneye çizen component.
-- **SRP Batcher** — benzer shader kullanan çizimleri CPU (Central Processing Unit, merkezi işlem birimi) tarafında daha verimli hazırlayan sistem.
+- **SRP (Scriptable Render Pipeline, betiklenebilir görüntü oluşturma hattı) Batcher** — benzer shader kullanan çizimleri CPU (Central Processing Unit, merkezi işlem birimi) tarafında daha verimli hazırlayan sistem.
 - **material instance** — yalnız bir Renderer için oluşturulan ayrı material kopyası.
 
 **Konuşmacı notu:**
@@ -690,7 +690,7 @@ Pembe material'i “texture eksik” sanmanın yaygın olduğunu, önce pipeline
 # BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
 
 ---
-## UI Toolkit, DOTween, Shader, Post Process
+## Post Process
 tür: bölüm
 süre: 2
 
@@ -738,7 +738,7 @@ süre: 3
 
 - Bloom parlak alanları, Vignette ekran kenarlarını etkiler.
 - Color Adjustments pozlama, kontrast ve doygunluğu düzenler.
-- Tonemapping HDR renkleri ekran aralığına sıkıştırır.
+- Tonemapping HDR (High Dynamic Range, yüksek dinamik aralık) renkleri ekran aralığına sıkıştırır.
 - Film Grain ve Chromatic Aberration'ı ölçülü kullan.
 
 **Terimler**
@@ -809,7 +809,7 @@ Web için kesin bir “şu kadar efekt” sayısı vermekten kaçın; kaynakta s
 # BÖLÜM: UI Toolkit, DOTween, Shader, Post Process
 
 ---
-## UI Toolkit, DOTween, Shader, Post Process
+## URP çizim sırası
 tür: bölüm
 süre: 2
 

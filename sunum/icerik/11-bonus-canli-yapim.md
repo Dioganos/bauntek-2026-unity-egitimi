@@ -88,34 +88,34 @@ Beklenen sonuç iki ayarla belirgin bir atmosfer farkıdır; efekt görünmezse 
 tür: demo
 süre: 4
 
-1. Project'te **Production Ready Shaders** içindeki URP su sahnesini aç.
-2. Bir su nesnesini ve bağlı material'i seç.
-3. Material'in Shader Graph'ını aç.
-4. **Scene Depth**, **Fresnel Effect** ve kayan normal akışını bul.
-5. Material'deki açık ayarlardan renk ve dalga değerlerini değiştir.
+1. **Package Manager > Shader Graph > Samples** yolunu aç.
+2. **Production Ready Shaders** örneğini derste içe aktar.
+3. Örnekteki URP su sahnesini aç ve su material'ini seç.
+4. Shader Graph'ta **Scene Depth**, **Fresnel Effect** ve kayan normal akışını bul.
+5. Material'deki açık renk ve dalga ayarlarını değiştir.
 6. **Game** view'da önceki ve sonraki görünümü karşılaştır.
 
 **Demo:** Hazır su efektinin birkaç material ayarıyla sahneye nasıl uyarlandığını göster.
 
 **Konuşmacı notu:**
-Beklenen sonuç öğrencinin hazır bir graph'ı okuyup güvenli ayarları değiştirebilmesidir; sample yolunu ve URP sahnesini dersten önce dene, açılmazsa hazır dissolve material'ini göster.
+Production Ready Shaders projede hazır değildir. Derste canlı içe aktar. Sample yolunu ve URP sahnesini dersten önce dene. Açılmazsa demo projesindeki elle yazılmış HLSL su shader'ını göster.
 
 ---
 ## Mixamo karakterinde Idle'dan Walk'a geç
 tür: demo
 süre: 5
 
-1. Önceden indirilmiş karakter ve animasyon FBX'lerini **Assets** içine al.
-2. Karakterde **Rig > Animation Type > Humanoid** seç.
-3. **Avatar Definition > Create From This Model** ile Avatar oluştur.
-4. Animasyonlarda **Copy from Other Avatar** seç ve karakterin Avatar'ını ata.
-5. Karakteri sahneye al, **Animator Controller** içine `Idle` ve `Walk` clip'lerini koy.
+1. Karakteri Mixamo'ya yükle.
+2. Otomatik rig için çene, bilekler, dirsekler, dizler ve kasık işaretçilerini yerleştir.
+3. Animasyonu seç ve FBX (Filmbox, 3B model ve animasyon dosya biçimi) for Unity olarak indir.
+4. FBX'i **Assets** içine al ve **Rig > Animation Type > Humanoid** seç.
+5. `Idle` ve `Walk` clip'lerini **Animator Controller** içine koy.
 6. `Idle` durumundan `Walk` durumuna geçiş kur ve **Play** ile izle.
 
 **Demo:** Aynı Humanoid karakter önce beklesin, sonra yürüyüş animasyonuna geçsin.
 
 **Konuşmacı notu:**
-Beklenen sonuç iki clip'in aynı Avatar üzerinde sırayla oynamasıdır; Mixamo erişimini ve Animator geçişini dersten önce dene, sorun çıkarsa önceden içe aktarılmış FBX'lerle devam et.
+Kaynakta [T] veya [D] işaretli Mixamo, indirme ve Unity adımlarını dersten önce dene. Mixamo çalışmazsa demo projedeki hazır Kenney karakterine geç.
 
 ---
 ## Tek cümleyle sahneye nesne eklet

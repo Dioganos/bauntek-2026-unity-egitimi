@@ -16,7 +16,7 @@ Bu bölümün amacı sektör tarihi anlatmak değildir. Öğrencilerin oyun üre
 tür: anlatım
 süre: 2
 
-- Mobil, PC ve konsol farklı oyunculara ve üretim koşullarına sahiptir.
+- Mobil, PC (Personal Computer, kişisel bilgisayar) ve konsol farklı oyunculara ve üretim koşullarına sahiptir.
 - Tür ve platform çeşitliliği, ekip yapısını ve alınan kararları değiştirir.
 - Stüdyo oyunu geliştirir; yayıncı finansman, dağıtım veya operasyon desteği verebilir.
 - Indie ekip daha küçük kadroyla ürün ve finansman riskini taşır.
@@ -24,7 +24,7 @@ süre: 2
 - Üretken AI kullanılıyor; kullanım oranı, güven veya başarı anlamına gelmiyor.
 
 **Konuşmacı notu:**
-Belirli bir türü geleceğin tek yönü gibi sunma. Gelir artışının işe alımı aynı hızda büyütmediğini söyle. GDC örnekleminin ağırlıkla ABD merkezli olduğunu belirt. AI konusuna burada yalnız köprü kur.
+Belirli bir türü geleceğin tek yönü gibi sunma. Gelir artışının işe alımı aynı hızda büyütmediğini söyle. GDC örnekleminin ağırlıkla Amerika Birleşik Devletleri (ABD) merkezli olduğunu belirt. AI konusuna burada yalnız köprü kur.
 
 ---
 ## Ek: Büyüme ve istihdam aynı yönde ilerlemiyor
@@ -83,8 +83,8 @@ ek: evet
 
 - Gameplay programmer; kontrolü, kuralları ve mekaniği yazar.
 - Level designer; mekân akışını ve zorluk eğrisini kurar.
-- UI/UX designer; menüleri ve oyuncu akışını anlaşılır kılar.
-- QA; hataları bulur, düzeltmeleri yeniden sınar.
+- UI designer arayüzü, UX (User Experience, kullanıcı deneyimi) designer oyuncu akışını anlaşılır kılar.
+- QA (Quality Assurance, kalite güvencesi); hataları bulur, düzeltmeleri yeniden sınar.
 - Data analyst; oyuncu davranışını ölçer ve karar için veri sunar.
 - Sound designer; efektleri, müziği ve ses geri bildirimini üretir.
 
@@ -115,11 +115,11 @@ tür: terimler
 süre: 1
 ek: evet
 
-- **KPI (Key Performance Indicator):** Hedefe yaklaşılıp yaklaşılmadığını gösteren ölçü.
-- **CPI (Cost Per Install):** Reklamla bir oyun kurulumu kazanmanın maliyeti.
-- **D1 / D7 retention:** Oyuncunun 1 ve 7 gün sonra geri dönme oranı.
-- **ARPDAU (Average Revenue Per Daily Active User):** Aktif oyuncu başına ortalama günlük gelir.
-- **LTV (Lifetime Value):** Bir oyuncudan beklenen toplam gelir tahmini.
+- **KPI (Key Performance Indicator, temel performans göstergesi):** Hedefe yaklaşılıp yaklaşılmadığını gösteren ölçü.
+- **CPI (Cost Per Install, kurulum başına maliyet):** Reklamla bir oyun kurulumu kazanmanın maliyeti.
+- **D1 / D7 retention (1. gün / 7. gün elde tutma):** Oyuncunun 1 ve 7 gün sonra geri dönme oranı.
+- **ARPDAU (Average Revenue Per Daily Active User, günlük aktif oyuncu başına ortalama gelir):** Aktif oyuncu başına ortalama günlük gelir.
+- **LTV (Lifetime Value, yaşam boyu değer):** Bir oyuncudan beklenen toplam gelir tahmini.
 - Tek bir iyi değer yoktur; tür, ülke ve platform sonucu değiştirir.
 
 **Konuşmacı notu:**
@@ -136,7 +136,7 @@ süre: 1
 - Araç seçerken marka değil, çözülecek sorun önemlidir.
 
 **Konuşmacı notu:**
-İkinci bölümde günlük üretim döngüsüne geç. Araçları alışveriş listesi gibi anlatma. Jam için az araçla ortak düzen kurmayı hedefle.
+Haritadaki üçüncü adımda günlük üretim döngüsüne geç. Araçları alışveriş listesi gibi anlatma. Jam için az araçla ortak düzen kurmayı hedefle.
 
 ---
 ## Küçük döngüler, sağlam ilerleme

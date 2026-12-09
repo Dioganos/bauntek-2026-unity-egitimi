@@ -55,18 +55,37 @@ const JAMDEMO = {
   'post-process-kapali-acik-ve-mavi-local-volume': ['05_post_kapali.png', '05_post_acik.jpg'], // 05_PostProcess, kapalı/açık (local volume karesi sığmadı)
 };
 // Slayt başlığı → manifest-jamdemo.json girdisi (scene ve state regex'i; flipbook varsa o öncelikli, yoksa ilk sabit kare).
+// Kural: { scene, state, loose } (regex ile ara) ya da { names: [dosya adları] } (manifest-jamdemo.json'daki dosyalar, sırayla).
+// Aynı görsel art arda iki slaytta kullanılmaz; bunu build sonunda denetler ve uyarır.
 const DEMO_TITLE = {
-  'Keyframe ile küpü döndür': { scene: /07_Animasyon/i, state: /küp|kup|cube/i, loose: true },
+  // ana akış
   'Animation Event: doğru karede tepki ver': { scene: /07_Animasyon/i, state: /çekiç|cekic|vuruş|vurus|event|hammer/i, loose: true },
   'Humanoid mi, Generic mi?': { scene: /08_Karakter/i, state: /humanoid|generic/i, loose: true },
   'Su: dört küçük hareketi birleştir': { scene: /04_Shader/i, state: /(^|[^\p{L}])su([^\p{L}]|$)|water/iu },
+  'Demo: component ekle, davranış değişsin': { names: ['01_component_genel.png'] },
+  'Demo: küpten karaktere animasyon': { names: ['08_karakter_humanoid_generic.png'] },
+  'Vaka: saydam objeler birbirini yiyor': { names: ['04_saydam_hata.png', '04_saydam_duzeltildi.png'] },
+  "GPU hattı: vertex'ten fragmente": { names: ['04_bayrak_vertex.png'] },
+  'Runtime data binding': { names: ['02_ui_binding.png'] },
+  'Beş yaygın shader deseni': { names: ['04_shader_hepsi.jpg'] },
+  'Sequence: küçük bir koreografi': { names: ['03_dotween_sandik.jpg'] },
+  'Demo: aynı fikir, iki üretim yolu': { names: ['flip_dissolve.png'] },
+  // bonus demolar
+  'Küpü döndür, doğru anda sesi çal': { names: ['07_animasyon_cekic.png'] },
+  "UI Builder'da kayan can barı": { names: ['02_ui_hud.png'] },
+  'DOTween ile vuruş hissi': { names: ['flip_juice_toplama.jpg'] },
+  'Global Volume ile atmosfer kur': { names: ['05_post_acik.jpg'] },
+  "Hazır su shader'ını okuyup ayarla": { names: ['04_shader_su.jpg'] },
+  "Mixamo karakterinde Idle'dan Walk'a geç": { names: ['08_karakter_humanoid_generic.png'] },
 };
 function demoFor(rule) {
+  if (rule.names) return rule.names.map((n) => FIG.demo.get(n)).filter(Boolean); // yoksa boş: sessizce atlanır
   const all = [...FIG.demo.values()].filter((d) => rule.scene.test(d.scene || ''));
   const hit = all.filter((d) => rule.state.test(d.state || ''));
-  // state eşleşmezse (ör. 07_Animasyon'da tek bir küp karesi varsa) sahnenin kendisi yeterli sayılır, ama su gibi karışık sahnelerde sessizce atlanır
+  // state eşleşmezse sahnenin kendisi yeterli sayılır (loose); karışık sahnelerde (su) sessizce atlanır
   const pool = hit.length ? hit : rule.loose ? all : [];
-  return pool.find((d) => d.kind === 'flipbook') || pool[0] || null;
+  const d = pool.find((x) => x.kind === 'flipbook') || pool[0];
+  return d ? [d] : [];
 }
 const WIDE_SIDE = new Set(['Araç kutum']); // arayüz ekran görüntüsü okunsun diye yan sütun geniş
 const CHIP_LABEL = { 'trafik-isigi': 'trafik ışığı' };
@@ -521,7 +540,7 @@ function loadManifests() {
 
 // bir manifest girdisini dosya listesine çöz: [{ rel, flip }]
 function resolveEntry(e) {
-  if (e.picked) return [{ rel: e.picked.file, flip: e.picked.kind === 'flipbook' ? e.picked : null }];
+  if (e.picked) return e.picked.map((p) => ({ rel: p.file, flip: p.kind === 'flipbook' ? p : null }));
   if (e.image.startsWith('jamdemo:')) {
     const slug = e.image.slice(8);
     const names = JAMDEMO[slug];
@@ -559,8 +578,13 @@ function frameHtml(it, alt, e) {
   if (it.flip) {
     const f = it.flip;
     if (size && (size.w !== f.frames * f.width || size.h !== f.height)) warn(`${it.rel}: şerit ${size.w}x${size.h}, manifest ${f.frames}x${f.width}x${f.height}`);
-    const id = FIG.flipCss.length;
-    FIG.flipCss.push(`.flip-${id}{background-image:url(${uri})}`);
+    FIG.flipIds = FIG.flipIds || new Map();
+    let id = FIG.flipIds.get(it.rel);
+    if (id === undefined) {
+      id = FIG.flipCss.length;
+      FIG.flipCss.push(`.flip-${id}{background-image:url(${uri})}`);
+      FIG.flipIds.set(it.rel, id);
+    }
     FIG.flips++;
     return `<div class="fr" style="--ar:${(f.width / f.height).toFixed(4)}"><div class="flip flip-${id}" role="img" aria-label="${esc(alt)}" data-frames="${f.frames}" data-fps="${f.fps}" style="--n:${f.frames}"></div></div>`;
   }
@@ -590,7 +614,7 @@ function figureFor(slide) {
   if (!list && DEMO_TITLE[slide.title]) {
     // manifestte girdisi olmayan yeni slaytlar: demo ekran görüntüsü, manifest-jamdemo.json'daki scene/state alanlarına göre bulunur
     const d = demoFor(DEMO_TITLE[slide.title]);
-    if (!d) return null; // karşılığı yoksa sessizce atla; görsel gelince kendiliğinden görünür
+    if (!d.length) return null; // karşılığı yoksa sessizce atla; görsel gelince kendiliğinden görünür
     list = [{ mdFile: slide.file, slideTitle: slide.title, image: 'jamdemo:@title', license: 'own', attribution: '', placement: 'side', manifest: 'title', demo: FIG.demo, picked: d }];
   }
   if (!list) return null;
@@ -598,7 +622,9 @@ function figureFor(slide) {
   if (list.some((x) => x.manifest === 'manifest-uitk.json')) list = list.filter((x) => x.manifest === 'manifest-uitk.json');
   FIG.used.add(`${slide.file}|${slide.title}`);
   const e = list[0];
-  const frames = list.flatMap((x) => resolveEntry(x).map((it) => frameHtml(it, x.slideTitle, x))).filter(Boolean);
+  const files = [];
+  const frames = list.flatMap((x) => resolveEntry(x).map((it) => { files.push(it.rel); return frameHtml(it, x.slideTitle, x); })).filter(Boolean);
+  slide.figFiles = files;
   if (!frames.length) return null;
   const own = e.license === 'own' || /^Kendi demo/i.test(e.license || '');
   const parts = own ? [] : [e.attribution, e.license].filter((x) => x && x !== 'Gerekmiyor');
@@ -608,7 +634,7 @@ function figureFor(slide) {
   if (placement === 'background') {
     return { placement, html: `<div class="bgfig">${frames[0]}</div>`, cap: cap.replace('class="figcap"', 'class="figcap bgcap"') };
   }
-  return { placement, html: `<figure class="fig fig-${placement}" style="--figh:${placement === 'bottom' ? 400 : n > 1 ? 330 : WIDE_SIDE.has(slide.title) ? 700 : 560}px"><div class="frs">${frames.join('')}</div>${cap}</figure>`, cap: '' };
+  return { placement, html: `<figure class="fig fig-${placement}${n > 1 ? ' multi' : ''}" style="--figh:${placement === 'bottom' ? 400 : n > 1 ? 330 : WIDE_SIDE.has(slide.title) ? 700 : 560}px"><div class="frs">${frames.join('')}</div>${cap}</figure>`, cap: '' };
 }
 
 // stil galerisi: maddelerin kalın adı manifest-stiller.json'daki "style" ile eşlenir; görsel yoksa kart görselsiz çizilir
@@ -797,6 +823,11 @@ function main() {
   const total = slides.length + 1;
 
   const body = slides.map((s, i) => renderSlide(s, i + 1, total)).join('\n') + '\n' + renderGlossary(g, total, total);
+  // art arda iki slaytta aynı görsel kullanılmış mı (ek slaytlar atlanırken komşu olanlar dahil)
+  for (const [i, s] of slides.entries()) {
+    const nx = slides[i + 1];
+    if (nx && s.figFiles && nx.figFiles && s.figFiles.some((f) => nx.figFiles.includes(f))) warn(`art arda aynı görsel: «${s.title}» ve «${nx.title}»`);
+  }
 
   const css = fs.readFileSync(path.join(HERE, 'tools', 'style.css'), 'utf8');
   const widgets = fs.readFileSync(path.join(HERE, 'tools', 'widgets.js'), 'utf8');

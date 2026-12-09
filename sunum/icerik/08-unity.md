@@ -12,6 +12,20 @@ süre: 1
 Bu bölümde araç ezberlemek yerine Unity'nin temel düşünme biçimini kuracağımızı söyle. Nesne, davranış ve sahne ilişkisi netleşince editördeki diğer kavramların daha kolay yerine oturacağını vurgula.
 
 ---
+## Kurulum kontrolü
+tür: kontrol-listesi
+süre: 1
+
+- Unity Hub'da Unity 6.3 sürümünün `6000.3.x` dalını kur.
+- Windows Build Support ve Web Build Support modüllerini ekle.
+- Repoyu indir ve `JamDemo` klasörünü Hub'dan aç.
+- İlk açılış paketleri içe aktarırken uzun sürebilir.
+- Takılırsan Teams duyurusundaki kurulum adımlarını kontrol et.
+
+**Konuşmacı notu:**
+Sürüm ve modülleri dersten önce doğrulat. İlk açılış sürerken projeyi kapatmamalarını söyle.
+
+---
 ## Editörde nereye bakıyorum?
 tür: terimler
 süre: 2
@@ -78,7 +92,7 @@ süre: 3
 - UnityEvent, bağlantıyı Inspector'dan kurar; tasarımcı ve sanatçı değiştirebilir.
 - C# event, koddan abone olunan ve derleyicinin kontrol ettiği bağlantıdır.
 - `[SerializeField] private`, alanı Inspector'da gösterir ama başka script'lerin doğrudan değiştirmesini engeller.
-- Bu slayt, SOLID'in S'si olan tek sorumluluk ilkesini uygular.
+- Bu slayt, SOLID (Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion; nesne yönelimli beş tasarım ilkesi) içindeki tek sorumluluk ilkesini uygular.
 
 **Terimler**
 - **SOLID** — nesne yönelimli tasarımın beş ilkesinin baş harfleri: S tek sorumluluk, O genişlemeye açık ama değişikliğe kapalı, L alt sınıf üst sınıfın yerine geçebilir, I küçük ve amaca özel arayüzler, D somut sınıfa değil soyutlamaya bağlanmak. Bu slaytın özü S'dir.
@@ -259,7 +273,7 @@ süre: 3
 - Asset, Project penceresindeki model, doku, ses, prefab, script ve benzeri her dosyadır.
 - ScriptableObject, sahnede durmadan veri taşıyan özel bir asset türüdür.
 - Silah değerleri, bölüm ayarları veya ortak oyun durumu için kullanılabilir.
-- `.meta`, asset'in GUID kimliğini ve import ayarlarını taşır.
+- `.meta`, asset'in GUID (Globally Unique Identifier, küresel benzersiz kimlik) değerini ve import ayarlarını taşır.
 - Asset'i Unity dışından taşıma ya da `.meta` dosyasını Git dışında bırakma.
 - GUID koparsa scene ve prefab referansları kaybolabilir.
 
@@ -280,7 +294,7 @@ süre: 2
 |---|---|---|
 | Unity Registry | Unity'nin resmi paketleri | Package Manager içinden |
 | Asset Store | Unity ve üçüncü taraf asset'ler | My Assets üzerinden |
-| OpenUPM / Git URL | Kayıt dışı topluluk paketleri | `+` menüsünden adresle |
+| OpenUPM / Git URL (Uniform Resource Locator, web adresi) | Kayıt dışı topluluk paketleri | `+` menüsünden adresle |
 
 - Package Manager, projedeki paketleri eklediğin, kaldırdığın ve incelediğin penceredir.
 - Kaynağı bilmediğin paketi jam ortasında projeye ekleme.

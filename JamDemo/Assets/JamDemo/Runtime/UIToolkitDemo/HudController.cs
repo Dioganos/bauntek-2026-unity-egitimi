@@ -11,6 +11,8 @@ namespace JamDemo
     {
         [SerializeField] Health health;
         [SerializeField] ScoreCounter score;
+        [Tooltip("Data binding kaynağı. Hud.uxml'deki bağlı Label'lar bunu kod yazmadan gösterir.")]
+        [SerializeField] HudData data;
         [SerializeField] string menuScene = "00_Menu";
         [SerializeField, Range(0f, 1f)] float lowHealthRatio = 0.3f;
         [SerializeField, Min(100)] long toastDurationMs = 1200;
@@ -68,6 +70,7 @@ namespace JamDemo
 
         void OnHealthChanged(int current, int max)
         {
+            if (data != null) data.Health = current;
             if (healthFill == null) return;
             float ratio = max > 0 ? (float)current / max : 0f;
             healthFill.style.width = Length.Percent(ratio * 100f);
@@ -77,6 +80,8 @@ namespace JamDemo
         void OnScoreChanged(int value)
         {
             if (scoreLabel != null) scoreLabel.text = value.ToString();
+            // Bağlı Label'ı değil kaynağı güncelle; metni binding yazar.
+            if (data != null) data.Score = value;
         }
 
         void OnDied() => ShowToast("Can bitti  (H: doldur)");

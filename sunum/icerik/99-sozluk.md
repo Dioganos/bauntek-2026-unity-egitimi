@@ -14,7 +14,6 @@
 - **Console** — Unity'nin log, uyarı ve hataları gösteren paneli.
 - **Core loop** — oyuncunun oyun boyunca tekrar ettiği ana eylem döngüsü.
 - **Cozy** — rahatlık ve sakinlik hissini öne çıkaran oyun yaklaşımı.
-- **Çıkış kodu** — bir komutun başarı ya da hata durumunu bildiren sayı.
 - **EditMode test** — oyun çalışmadan editör ortamında yürütülen otomatik test.
 - **Flat shading** — her yüzeyi tek normal yönüyle aydınlatan köşeli gölgeleme yöntemi.
 - **Game** — oyuncunun kameradan göreceği oyun görüntüsü.
@@ -82,31 +81,24 @@
 
 # SÖZLÜK
 
-- **agent plugin** — ajana Unity'yle çalışma talimatları veren, MCP sunucusu içermeyen resmî Unity paketi.
 - **AI istemcisi** — MCP araçlarını çağıran terminal, IDE veya masaüstü uygulaması.
 - **ajan** — bir hedef için dosya ve komut araçlarını kullanarak adım atabilen AI sistemi.
 - **API** — kod parçalarının birbirini kullanmasını sağlayan sınıf, yöntem ve kurallar bütünü.
 - **asset** — oyunda kullanılan görsel, ses, model, animasyon veya başka içerik dosyası.
 - **build** — Unity projesinden oynanabilir uygulama üretme işlemi.
-- **Built-in Render Pipeline** — Unity'nin eski yerleşik görüntü oluşturma hattı.
 - **commit** — projenin belirli bir anını Git geçmişine kaydeden sürüm kontrol noktası.
 - **component** — bir GameObject'e davranış veya özellik ekleyen Unity parçası.
 - **Console** — Unity'nin hata, uyarı ve bilgi mesajlarını gösteren penceresi.
 - **debug** — hatanın nedenini bulup düzeltme süreci.
-- **deprecated** — yerine yeni yol önerilen, kullanımdan kaldırılma sürecindeki özellik.
 - **Git** — dosya değişikliklerini geçmiş hâlinde kaydeden sürüm kontrol sistemi.
 - **GUID** — Unity'nin asset referanslarını bağladığı benzersiz kimlik.
 - **IDE** — kod yazma, çalıştırma ve hata ayıklama araçlarını bir araya getiren geliştirme ortamı.
-- **IDE eklentisi** — var olan kod editörüne yeni özellik ekleyen küçük yazılım.
-- **Input Manager** — Unity'nin eski girdi sistemi.
 - **Input System** — Unity'nin paket olarak gelen yeni girdi sistemi.
 - **Inspector** — seçili Unity nesnesinin component ve değerlerini gösteren panel.
 - **izin** — ajanın okuyabileceği, yazabileceği veya çalıştırabileceği işlemlerin sınırı.
 - **kural dosyası** — ajana proje ortamını, sınırları ve çalışma biçimini anlatan metin dosyası.
 - **lisans** — bir asset'i hangi koşullarda kullanabileceğini belirleyen izinler bütünü.
 - **MCP** — Model Context Protocol; AI'ın dış araçları ortak bir yöntemle çağırmasını sağlayan protokol.
-- **MCP sunucusu** — bir uygulamanın işlemlerini AI'ın çağırabileceği araçlara çeviren bağlantı katmanı.
-- **merge** — farklı Git değişikliklerini tek geçmişte birleştirme işlemi.
 - **pipeline paketi** — Unity CLI komutlarını açık Unity projesine bağlayan proje paketi.
 - **prefab** — tekrar kullanılabilen GameObject düzenini asset olarak saklayan Unity yapısı.
 - **prompt** — AI'a verilen görev, bağlam ve sınırların bütünü.
@@ -116,14 +108,11 @@
 - **sohbet botu** — verilen metne yine metinle yanıt üreten AI aracı.
 - **sprite** — çoğunlukla 2D oyunda kullanılan tek görsel ya da görsel parçası.
 - **sürüm kontrolü** — değişiklikleri kaydedip karşılaştırmayı ve geri dönmeyi sağlayan çalışma yöntemi.
-- **terminal ajanı** — proje dosyalarına ve terminale erişerek yazılı komutlarla çalışan AI aracı.
 - **texture** — bir yüzeyin görünümünü taşıyan görüntü verisi.
 - **token** — AI'ın okuduğu ve ürettiği metni ölçmekte kullanılan küçük metin birimi.
 - **uGUI** — Canvas tabanlı eski Unity arayüz sistemi.
 - **UI Toolkit** — UXML, USS ve VisualElement kullanan Unity arayüz sistemi.
 - **URP** — Universal Render Pipeline; farklı cihazlara ölçeklenen modern Unity görüntü oluşturma hattı.
-- **YAML** — Unity sahne ve prefab dosyalarının insan tarafından okunabilen metin biçimi.
-- **yıkıcı araç** — dosya silme veya geri alınması zor proje değişikliği yapabilen araç.
 - **`.meta` dosyası** — Unity asset'inin kimliğini ve içe aktarma ayarlarını tutan eş dosya.
 
 # SÖZLÜK
@@ -132,22 +121,12 @@
 - **araştırmacı** — kaynaklardan olgu ve gerekçe toplayan agent.
 - **bağlam** — modelin o turda görebildiği istekler, dosyalar, kararlar ve konuşma geçmişi.
 - **brief** — agent'a verilen hedef, sınır, kaynak ve bitti tanımını içeren kısa görev tarifi.
-- **brief kapısı** — işe başlamadan gerekli belirsizlikleri tek turda kapatma adımı.
-- **çalışma kuralı dosyası** — agent'ın proje içinde nasıl davranacağını ve hangi sınırları koruyacağını anlatan kalıcı talimat.
-- **damıtma** — ham rapordan yalnız kalıcı karar, gerekçe ve kanıtı çıkarma.
-- **delegasyon** — işi başka bir agent'a açık hedef ve sınırlarla verme.
-- **devir notu** — yeni oturumun işi kaldığı yerden alması için yazılan kısa aktarım.
 - **doğrulayıcı** — bir iddianın hangi sınıra kadar kanıtlandığını araştıran bağımsız agent.
-- **düşünme seviyesi / effort** — modelin yanıt öncesi akıl yürütmeye ayırdığı kapasite ayarı.
 - **eleştirmen** — sonucu somut kırılma senaryolarıyla sınayan bağımsız agent.
-- **görev durumu dosyası** — uzun bir işin güncel hedefini, kararlarını ve sıradaki adımını tutan geçici not.
 - **hook** — belirli bir olayda otomatik çalışan kontrol veya yardımcı adım.
 - **ikinci görüş** — aynı kararı farklı bir model ailesinin bağımsız biçimde incelemesi.
-- **iniş kontrolü** — planlanan her işin gerçekten ürüne bağlandığını kanıtla denetleme.
-- **kaçış kuralı** — ucuz modelin çürütülen işini, sınırlı sayıda daha güçlü modele devretme yöntemi.
 - **keşifçi** — ilgili dosya, yol veya mevcut yapıyı bulan agent.
 - **kota** — belirli bir zaman aralığında kullanılabilen model kapasitesi.
-- **köprü** — bir AI motorunun diğerine sınırları belirli bir soru göndermesini sağlayan bağlantı.
 - **kütüphane** — projeden bağımsız, kanıtlı ve tek konulu bilgi kayıtları bütünü.
 - **orkestratör** — işi parçalayan, doğru role dağıtan ve sonuçları birleştiren ana agent.
 - **proje haritası** — bir depoda önemli bilginin hangi dosyada olduğunu gösteren kısa yol dizini.

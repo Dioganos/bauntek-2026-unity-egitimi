@@ -22,6 +22,7 @@ süre: 2
 - Codex uygulama, görsel inceleme ve ikinci görüş sağlar.
 - Masaüstü wrapper; sohbeti, dosyaları, terminali ve agent'ları birleştirir.
 - Skill tekrar eden işi paketler. Hook kritik kuralı otomatik kontrol eder.
+- Playable-ads iş bilgisini, imagegen görsel üretimini, orkestratör ise görev dağıtımını paketler.
 - MCP, Blender gibi araçlarla tanımlı işlemler kurar.
 - Araçlar önerir ve uygular. Yetki ile son onay insanda kalır.
 

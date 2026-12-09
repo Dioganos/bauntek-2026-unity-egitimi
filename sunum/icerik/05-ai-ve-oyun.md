@@ -30,7 +30,7 @@ süre: 3
 - Kullanım oranı; memnuniyet, güven veya kalite anlamına gelmez.
 
 **Terimler**
-- **üretken AI** — metin, görsel, ses veya kod üreten yapay zeka sistemi.
+- **üretken AI** — metin, görsel, ses veya kod üreten yapay zekâ sistemi.
 - **prototip** — bir fikri hızlıca sınayan erken oyun sürümü.
 
 **Konuşmacı notu:**
@@ -103,4 +103,4 @@ Bu tablo alışveriş listesi değildir. Takımın bildiği tek araç, bilmediğ
 - **asset** — oyunda kullanılan görsel, ses, model veya başka üretim parçası.
 - **GDC** — oyun geliştiricileri konferansı.
 - **prototip** — bir fikri hızlı ve düşük maliyetle sınayan erken oyun sürümü.
-- **üretken AI** — metin, görsel, ses veya kod üreten yapay zeka sistemi.
+- **üretken AI** — metin, görsel, ses veya kod üreten yapay zekâ sistemi.

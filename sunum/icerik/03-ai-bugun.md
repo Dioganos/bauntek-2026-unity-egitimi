@@ -46,7 +46,7 @@ süre: 1
 - **AI istemcisi** — modeli ve bağlı araçları kullandığın uygulama.
 
 **Konuşmacı notu:**
-MCP'yi ortak priz gibi anlat. Unity bağlantısının kurulumuna burada girme. O konu altıncı bölümde gelecek. Araç daha güçlü oldukça izin kontrolü daha önemli olur.
+MCP'yi ortak priz gibi anlat. Unity bağlantısının kurulumuna burada girme. O konu haritadaki yedinci adımda gelecek. Araç daha güçlü oldukça izin kontrolü daha önemli olur.
 
 ---
 ## Ek: Bilgisayarı kullanan ajan
@@ -56,7 +56,7 @@ ek: evet
 
 - Tarayıcı ajanı sayfayı açabilir, alanları doldurabilir ve sonucu okuyabilir.
 - Computer use, ekran görüntüsü üzerinden fare ve klavye kullanır.
-- Application Programming Interface (API), yazılımlar arasında tanımlı bağlantı kurar.
+- Application Programming Interface (API, uygulama programlama arayüzü), yazılımlar arasında tanımlı bağlantı kurar.
 - API veya doğrudan araç bağlantısı genellikle daha kolay denetlenir.
 - Arayüz değişince tıklama akışı bozulabilir.
 - Giriş, ödeme, yayınlama ve silme adımlarında insan onayı kullan.
@@ -143,7 +143,7 @@ süre: 1
 |---|---|---|
 | Seslendirme | ElevenLabs | Geçici veya izinli karakter sesi |
 | Müzik | Suno, Udio | Tema ve arka plan denemesi |
-| Ses efekti | ElevenLabs, Phaser SFX Generator | Arayüz ve kısa efekt |
+| Ses efekti | ElevenLabs, Phaser SFX (Sound Effects, ses efektleri) Generator | Arayüz ve kısa efekt |
 | Video | Kling, Veo, Runway, Wan | Fragman ve tanıtım varyantı |
 
 - Ses klonlamak için ses sahibinin açık iznini al.

@@ -55,7 +55,7 @@ Jamde build alma işinin son saate bırakılmaması gerektiğini vurgula. Listey
 tür: kontrol-listesi
 süre: 2
 
-- Unity 6.3'te güvenli hedef WebGL2; WebGPU deneysel.
+- Unity 6.3'te güvenli hedef WebGL2 (Web Graphics Library 2, web grafik arayüzü); WebGPU deneysel.
 - Managed C# thread yok; `Task.Run` tabanlı iş kurma.
 - Gereksiz shader variant ve saydam overdraw'ı azalt.
 - Pahalı post-process zincirini hedef cihazda ölç.
@@ -69,7 +69,7 @@ süre: 2
 - **compression** — build dosyalarını indirme boyutunu azaltmak için sıkıştırma işlemi.
 
 **Konuşmacı notu:**
-Web build'in masaüstü build'in küçük kopyası olmadığını söyle. Brotli kullanılıyorsa HTTPS ve doğru sunucu header'larının gerektiği, yoksa Gzip seçeneğinin değerlendirilmesi kaynaklarda belirtiliyor. Belirli tarayıcı davranışlarını dersten önce demo build ile doğrula.
+Web build'in masaüstü build'in küçük kopyası olmadığını söyle. Brotli kullanılıyorsa HTTPS (Hypertext Transfer Protocol Secure, güvenli web aktarım protokolü) ve doğru sunucu header'larının gerektiği, yoksa Gzip seçeneğinin değerlendirilmesi kaynaklarda belirtiliyor. Belirli tarayıcı davranışlarını dersten önce demo build ile doğrula.
 
 ---
 ## En sık düşülen yedi hata
@@ -101,3 +101,17 @@ süre: 2
 
 **Konuşmacı notu:**
 Öğrencilerin araç adını değil, resmi dokümanda arayacakları terimi yanında götürmesini iste. Unity sürümü değişince menü ve destek bilgisi değişebileceği için 6000.3 sayfalarını tercih ettiğini söyle. Rebound yazısını teknik kararların ve ödünlerin nasıl anlatıldığına örnek göster.
+
+---
+## Sorular ve teşekkürler
+tür: kapanış
+süre: 2
+
+- Sorularınızı alalım.
+- Katkıları için Elbruz Nart Şuruh ve Hüseyin Güneş'e teşekkürler.
+- Repo: https://github.com/Dioganos/bauntek-2026-unity-egitimi
+- Jam teslimi 22 Aralık 2026.
+- Takılırsanız grupta sorun.
+
+**Konuşmacı notu:**
+Sorular için kısa süre bırak. Repo bağlantısını ve grup desteğini tekrar göster.

@@ -136,16 +136,6 @@
         "license":  "own"
     },
     {
-        "file":  "img/jamdemo/04_shader_hepsi.jpg",
-        "scene":  "04_Shader",
-        "state":  "Tüm efektler yan yana; dissolve yarıda, hit flash sönerken",
-        "kind":  "screenshot",
-        "width":  1600,
-        "height":  900,
-        "source":  "local-jamdemo",
-        "license":  "own"
-    },
-    {
         "file":  "img/jamdemo/04_shader_su.jpg",
         "scene":  "04_Shader",
         "state":  "Su yakın plan: vertex dalgası, kayan normaller, kıyı köpüğü (Scene Depth), Fresnel",
@@ -181,6 +171,56 @@
         "file":  "img/jamdemo/08_karakter_humanoid_generic.png",
         "scene":  "08_Karakter",
         "state":  "Humanoid (iki gövde, aynı Walk klibi: Retargeting) ve Generic köpek yan yana",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/04_shader_hepsi.jpg",
+        "scene":  "04_Shader",
+        "state":  "Tüm efektler yan yana; dissolve yarıda, hit flash sönerken",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/04_saydam_hata.png",
+        "scene":  "04_Shader",
+        "state":  "Transparent sorting hatası: kırmızı küre camın önüne çıkmış görünüyor, sarı doğru (Sorting Priority 0)",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/04_saydam_duzeltildi.png",
+        "scene":  "04_Shader",
+        "state":  "Transparent sorting düzeltildi: iç küreler Sorting Priority -1, ikisi de camın arkasında",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/04_bayrak_vertex.png",
+        "scene":  "04_Shader",
+        "state":  "Aynı vertex wave material\u0027i: altta 2145 verts (64x32), üstte 4 verts (1x1)",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/02_ui_binding.png",
+        "scene":  "02_UIToolkit",
+        "state":  "Sağ alt: runtime data binding paneli (Label.text ← HudData.Health / Score, kod yok)",
         "kind":  "screenshot",
         "width":  1600,
         "height":  900,

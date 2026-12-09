@@ -73,7 +73,7 @@ süre: 3
 - Rebound, Unity ile yaklaşık iki haftada yapılmış cozy bir kitap temizleme ve onarma oyunudur.
 - Beş kişilik ekipte tek programcı vardır; fontlar dışındaki asset'ler jam sırasında üretilmiştir.
 - Core loop: temizle, onar ve ortaya çıkan kitabı teslim et.
-- Kağıt prototype, yapışkan notları buton; basit nesneleri araç yerine kullanmıştır.
+- Kağıt prototipte yapışkan notlar buton, basit nesneler araç olarak kullanılmıştır.
 - DOTween, Cinemachine, ScriptableObject, özel shader ve özel post-process geçiş sistemi kesin olarak kullanılmıştır.
 - UI Toolkit, Shader Graph, URP ve Input System kullanımı doğrulanmamıştır.
 
@@ -99,7 +99,7 @@ süre: 4
 - **1-bit:** Görüntüyü iki renk ve noktalı gölgeleme desenleriyle sınırlar.
 
 **Konuşmacı notu:**
-Crow Country, Neo-retro (PSX) için güçlü bir örnektir. Microlandia, Voxel art; Lollihop, Cel shaded yaklaşımını gösterir. Hyper Light Drifter, Pixel art için iyi bir referanstır. Lonely Mountains: Downhill, Low poly; Cuphead, Hand drawn yaklaşımını kullanır. Return of the Obra Dinn, 1-bit görünümüyle ayrışır. Daha fazla örnek için itch.io'daki PSX, voxel, cel-shaded, pixel-art, low-poly, hand-drawn ve 1-bit etiket sayfalarına bakın.
+PSX (PlayStation, ilk PlayStation dönemi) kısaltmasını burada açıkla. itch.io örneklerini her stille eşleştir. Neo-retro için Night of the Nun'ı, Voxel art için Microlandia'yı an. Cel shaded için Lollihop'u, Pixel art için Prism Planet'ı göster. Low poly için PolyTrack'i, Hand drawn için Purrgatory'yi söyle. 1-bit için Spectral Slash'ı örnek ver.
 
 ---
 ## Ek: Bu stil Unity'de nasıl elde edilir?
