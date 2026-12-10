@@ -1,0 +1,6 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements" editor-extension-mode="False">
+    <Style src="project://database/Assets/JamDemo/Scenes/EmptyUI/emptyui.uss?fileID=7433441132597879392&amp;guid=a81391c3a77b2254f9540d30daeaace7&amp;type=3#emptyui"/>
+    <ui:VisualElement name="VisualElement" class="health-bar" style="flex-basis: auto; width: 327px;">
+        <ui:VisualElement class="health-fill"/>
+    </ui:VisualElement>
+</ui:UXML>
