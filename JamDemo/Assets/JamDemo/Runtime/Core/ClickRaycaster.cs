@@ -4,7 +4,11 @@ using UnityEngine.InputSystem;
 
 namespace JamDemo
 {
-    /// <summary>Mouse/dokunma ile ışın atar, vurulan objedeki IClickable'ları çağırır.</summary>
+    /// <summary>
+    /// Mouse/dokunma ile ışın atar, vurulan objedeki IClickable'ları çağırır.
+    /// Alternatif yol; sahneler Unity'nin EventSystem + PhysicsRaycaster yolunu kullanır.
+    /// Tek bileşen, tam kontrol (katman, mesafe, ışın tipi); bedeli UI engellemesinin olmaması.
+    /// </summary>
     [RequireComponent(typeof(Camera))]
     public class ClickRaycaster : MonoBehaviour
     {

@@ -129,6 +129,62 @@ süre: 4
 Önce sahneyi çalışır halde göster, sonra parçaları Inspector'dan tek tek kapat. Sınıfa “hangi component çıkarsa hangi davranış kaybolur?” diye sor. Kapının basınç plakasını tanımadığını, yalnız `Open` çağrısını aldığını göster. `GetComponent` sonucunu `Awake` içinde saklamak, her `Update` çağrısında yeniden aramaktan kaçınır.
 
 ---
+## Tıklamayı hazır sistemle kur
+tür: anlatım
+süre: 2
+
+- Üç parça gerekir: sahnede Event System, kamerada Physics Raycaster, tıklanacak objede Collider.
+- Event System için GameObject > UI > Event System yolunu izle.
+- Kodsuz yol için objeye Event Trigger ekle.
+- Add New Event Type > PointerClick > + yolunu izle, objeyi boş kutuya sürükle, fonksiyonu seç.
+- Bu kurulum, UI Button'daki OnClick gibi çalışır.
+- Fonksiyon listesinde yalnız public fonksiyonlar görünür.
+- Kodla kurmak için script'e IPointerClickHandler ekle, OnPointerClick yaz; using UnityEngine.EventSystems ekle.
+- Input System kullanan projede Event System'in modülü InputSystemUIInputModule olmalı.
+- Inspector'da "Replace with InputSystemUIInputModule" düğmesi çıkarsa bas.
+- Aynı sistem uGUI ve UI Toolkit tıklamalarını da yönetir.
+- UI'ın üstüne tıklanınca tıklama arkadaki 3D objeye geçmez.
+- Üstüne gelme, çıkma, basma, bırakma ve sürükleme olayları da hazır gelir.
+- Event System, Physics Raycaster veya Collider eksikse uyarı çıkmaz; sistem sessizce çalışmaz.
+- Ekranı kaplayan boş bir UI kabı tıklamaları yutabilir.
+
+**Terimler**
+- **Collider** — tıklanacak objede bulunması gereken bileşen.
+- **InputSystemUIInputModule** — Input System kullanan projede Event System'in kullanması gereken modül.
+
+**Konuşmacı notu:**
+Önce üç parçanın yerini göster. Ardından Event Trigger ile kodsuz kurulumu ve IPointerClickHandler ile kodlu yolu anlat. Input System modülünü kontrol et. UI tıklamalarının arkaya geçmediğini ve diğer olayların hazır geldiğini belirt. Son olarak eksik bileşenlerin sessizce çalışmadığını ve boş UI kabının tıklamaları yutabileceğini hatırlat.
+
+---
+## Kendi raycaster'ın ne zaman?
+tür: anlatım
+süre: 2
+
+- Bu projedeki ClickRaycaster, kamerada tek bileşendir.
+- Basılınca Physics.Raycast atar, vurulan objedeki IClickable'ı çağırır.
+- Tek bileşen olduğu için unutulacak parça yoktur.
+- Sahne kodla kuruluyorsa kurulum sadedir.
+- Katman, mesafe ve ışın tipi üzerinde tam kontrol sağlar.
+- Kalın ışın için SphereCast seçilebilir.
+- Basılı tutma, çoklu dokunma ve oyuna özel filtre üzerinde tam kontrol sağlar.
+- Hazır sistem üstüne gelmeyi takip etmek için sürekli, özel script yalnız tıklama anında ışın atar.
+- Jam ölçeğinde bu fark önem taşımaz.
+- UI engellemesi yoktur; HUD butonuna basınca arkadaki obje de tetiklenebilir.
+- UI engellemesini elle çözmek gerekir.
+- Öğrenci ClickRaycaster'ı internette bulamaz; sınıf yalnız bu projeye özeldir.
+- Jamde hazır yolla başla, ihtiyaç doğarsa kendi script'ine geç.
+- Demo projesi artık hazır yolu kullanıyor.
+- ClickRaycaster karşılaştırma için projede duruyor; sahnelerde kullanılmıyor.
+- 03_DOTween sahnesinde Hierarchy'deki EventSystem objesini ve kameradaki Physics Raycaster'ı göster; ardından ClickRaycaster koduna kısaca bak.
+
+**Terimler**
+- **ClickRaycaster** — bu projede kameraya eklenen, basılınca Physics.Raycast atıp vurulan objedeki IClickable'ı çağıran bileşen.
+- **IClickable** — ClickRaycaster'ın ışının vurduğu objede çağırdığı arayüz.
+
+**Konuşmacı notu:**
+ClickRaycaster'ın tek bileşenle kurulumunu ve sağladığı kontrolü anlat. Işın atma sıklığındaki farkın jam ölçeğinde önem taşımadığını belirt. UI engellemesinin elle çözülmesi gerektiğini ve sınıfın projeye özel olduğunu hatırlat. Hazır yolla başlama kuralını vurgula. Demonun hazır yolu kullandığını söyle. 03_DOTween sahnesindeki EventSystem objesini ve kameradaki Physics Raycaster'ı göster, ardından ClickRaycaster koduna kısaca bak.
+
+---
 ## Prefab: yirmi kopyayı bir kez düzelt
 tür: vaka
 süre: 3

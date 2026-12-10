@@ -1,11 +1,12 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace JamDemo.Tweening
 {
     /// <summary>Tuşla ya da tıklamayla tek bir juice efekti oynatır: punch scale, shake position, renk flash.</summary>
-    public class JuicyTarget : MonoBehaviour, IClickable
+    public class JuicyTarget : MonoBehaviour, IPointerClickHandler
     {
         public enum Effect { PunchScale, ShakePosition, ColorFlash }
 
@@ -38,7 +39,7 @@ namespace JamDemo.Tweening
             if (keyboard != null && keyboard[key].wasPressedThisFrame) Play();
         }
 
-        public void OnClicked(RaycastHit hit) => Play();
+        public void OnPointerClick(PointerEventData eventData) => Play();
 
         public void Play()
         {

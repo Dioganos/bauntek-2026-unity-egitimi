@@ -29,6 +29,27 @@ süre: 2
 CLI'ı otomatik çalışan bir kontrol masası gibi düşün. MCP ise AI ile açık Editör arasında bağlantı kurar. İkisi de AI'ın Unity üzerinde iş yapmasını sağlar. Seçim, işin açık Editör gerektirip gerektirmediğine bağlıdır.
 
 ---
+## Unity CLI'ı kur
+tür: kod
+süre: 2
+
+```powershell
+winget install Unity.CLI
+unity --version
+unity doctor
+```
+
+- Windows 10 21H1 ve üstünü kullan.
+- Pipeline paketi için Unity 6.0 LTS ve üstünü kullan.
+- CLI ücretsizdir.
+
+**Terimler**
+- **winget** — CLI kurulum komutunda kullandığın Windows paket yöneticisi.
+
+**Konuşmacı notu:**
+Kurulumdan sonra sürümü kontrol et. Bu makinede `unity --version` çıktısı `1.3.0`. Ardından `unity doctor` çalıştır.
+
+---
 ## İki kopyalanabilir komut
 tür: kod
 süre: 2
@@ -51,19 +72,18 @@ Bu slayt ders akışının parçası değildir. Gerektiğinde başvuru için aç
 ## Yeni `unity` aracı ve klasik batchmode
 tür: karşılaştırma
 süre: 2
-ek: evet
 
 | Araç | Ana iş |
 |---|---|
 | `unity` | Editör kurma, proje açma ve Pipeline paketiyle açık Editör'ü kontrol etme |
 | `Unity.exe -batchmode` | Unity'yi etkileşimsiz açıp build metodu veya test çalıştırma |
 
-- `unity --help`, `unity doctor`, `unity editors -i` ve `unity open` doğrulanmış komutlardır.
-- Açık Editör'ü kontrol eden işlemler `com.unity.pipeline` paketine dayanır.
-- Build hedefleri için doğrulanmamış bayrak kullanma.
+- `unity projects create`, yeni projeye `com.unity.pipeline` paketini kendisi ekler.
+- Açık Editör kontrolü Pipeline paketine dayanır.
+- Ajan shell çalıştırabiliyorsa Unity dokümanı doğrudan `unity` komutlarını önerir. Daha hızlıdır, daha az token harcar.
 
 **Konuşmacı notu:**
-Araçların adları benzerdir, işleri farklıdır. `unity` kurulum ve açık Editör işlemlerine odaklanır. Batchmode, mevcut otomasyon scriptlerini çalıştırır. Kullanacağın yolu ders makinesinde önceden kontrol et.
+Editör kurmak, proje açmak ve açık Editör'ü kontrol etmek için `unity` aracını kullan. Etkileşimsiz build veya test için `Unity.exe -batchmode` kullan.
 
 ---
 ## AI'a nasıl kullandırırsın?
@@ -81,25 +101,27 @@ süre: 2
 Bu örnekte Editör elle açılmadı. Ajan, Unity'yi komut satırından çalıştırdı. İnsan teknik adımları tek tek yazmadı. İstenen sonucu tarif etti ve çıktıyı kontrol etti.
 
 ---
-## Demo: Unity MCP'yi canlı bağla
-tür: demo
+## MCP seçenekleri: resmi ve topluluk
+tür: karşılaştırma
 süre: 2
 
-1. Projeye uygun MCP paketini ya da aracını ekle.
-2. Bağlantıyı kullandığın AI istemcisine tanıt.
-3. “Console'daki hataları oku” gibi küçük bir istekle dene.
+| Ölçüt | Resmi CLI yolu | CoplayDev MCP for Unity |
+|---|---|---|
+| Kurulum | `winget install Unity.CLI` | Package Manager > Add package from git URL |
+| Araç sayısı/kapsam | Editör kurma, proje açma, açık Editör kontrolü | Yaklaşık 50 araç: sahne/GameObject, C# düzenleme, asset, test, build |
+| Gereksinim | Windows 10 21H1 ve üstü | Python 3.10+ ve uv |
+| Lisans/maliyet | CLI ücretsiz | MIT lisans |
+| Unity sürümü | Pipeline paketi için Unity 6.0 LTS ve üstü | Unity 2021.3 ile 6.x arası |
 
-- İlk denemede yalnız okuma yaptır.
-- Sahneyi değiştirmeden önce çalışan sürümü kaydet.
+- Resmi CLI yoluyla başla; daha çok araç gerekirse CoplayDev MCP for Unity'ye geç.
 
 **Konuşmacı notu:**
-Canlı demoda önceden hazırlanmış bağlantıyı kullan. Console'daki hataları okut ve sonucu sınıfa göster. Kurulum ekranlarında ayrıntıya girme. Bağlantı çalışmazsa hazır ekran görüntüsüyle devam et.
+CoplayDev MCP for Unity, GitHub'da yaklaşık 16.5 bin yıldıza sahip. Araç kapsamını sahne, C#, asset, test ve build ihtiyaçlarına göre değerlendir.
 
 ---
 ## MCP bağlantısı için komut başvurusu
 tür: kod
 süre: 2
-ek: evet
 
 ```powershell
 unity pipeline install
@@ -107,13 +129,37 @@ unity mcp configure --list
 unity mcp configure claude
 ```
 
-- İlk satır, Pipeline paketini açık projeye ekler.
-- İkinci satır, desteklenen AI istemcilerini listeler.
-- Son satır, örnek olarak Claude bağlantısını yapılandırır.
-- Başka bir istemci için listede görünen adı kullan.
+- İlk satır Pipeline paketini ekler. `unity projects create` paketi zaten ekler; bu durumda kurulum komutu "already installed" der.
+- İkinci satır desteklenen istemcileri listeler. Claude Code'u "manual" gösterir.
+- Üçüncü satır Claude Desktop'u yapılandırır. Claude Code'u kurmaz; MCP bağlantısını Claude Code'a elle ekle.
+- Kayıtta ajan, Claude Desktop'ın gerçek ayarlarında Unity girdisi bulamadı. Claude Desktop ayarını ayrıca kontrol et.
 
 **Konuşmacı notu:**
-Bu komutları yalnız bağlantı ayrıntısı sorulursa göster. Proje Unity Editörü'nde açık olmalıdır. Önce desteklenen istemci adını listele. Bağlantıyı küçük bir okuma isteğiyle dene.
+Ajanlar MCP bağlantılarını açılışta yükler. Ajanları MCP eklendikten sonra aç. Yeni açılan ajan Editör'ü görür.
+
+---
+## Demo: Unity MCP'yi canlı bağla
+tür: demo
+süre: 3
+video: video/20-ai.mp4 | Kayıt
+
+1. Ajan 1'e boş klasörde proje oluşturma ve MCP kurma isteğini yaz.
+2. CLI projeyi oluşturur ve Editör'de açar.
+3. MCP bağlantısını Claude Code'a elle ekle.
+4. MCP eklendikten sonra ajan 2'yi aç.
+5. Ajan 2'ye sahne isteğini yaz.
+6. Hierarchy, Console ve Game view'ı kontrol et.
+
+- Ajan 1: "Unity CLI (unity komutu) ile bu klasörde Unity 6000.3.28f1 kullanan boş bir proje oluştur ve editörde aç. Proje açılınca unity pipeline install ile pipeline paketini kur, sonra unity mcp configure claude ile Claude için MCP bağlantısını ayarla. Her adımda ne yaptığını kısaca söyle."
+- Ajan 2: "Unity MCP ile açık Unity sahnesine bir Plane, üstüne kırmızı bir Cube ve sahneyi gören bir Camera ekle. Sonra Console'da hata var mı kontrol et ve sahneyi kaydet."
+
+- Pipeline paketi proje oluşurken eklendi. Kurulum komutu "already installed" dedi.
+- `unity mcp configure claude`, Claude Desktop'a yazdığını bildirdi. Claude Code'a yazmadı.
+- Ajan 2, MCP araçlarını göremedi. Unity'nin MCP sunucusunu doğrudan çalıştırıp sahneyi kurdu.
+- Console'da bir malzeme hatası kaldı.
+
+**Konuşmacı notu:**
+Yaklaşık 75 saniyelik hızlandırılmış kayıttaki akışı canlı dene. Bağlantı koparsa videoya geç. Ajan 2'yi MCP eklendikten sonra aç; kayıtta oturum MCP eklenmeden önce açılmıştı. Kayıtta JamEmpty adlı boş URP projesi oluştu; Editör hazır duruma geldi. Unity 6000.3.28f1 makinede zaten kuruluydu. Bağlantı yalnız bu klasöre eklendi; bağlantı testi başarılı oldu. Ekleme komutu kayıtta görünmüyor. Hierarchy'de Plane, Cube ve Camera var. Game view'da kırmızı Cube görünüyor. Sahne kaydedildi. Şablondan gelen kamera silindi; sahnede tek kamera kaldı. Cube'a malzeme atama ilk denemede hata verdi; ikinci deneme başarılı oldu. Eski hata satırı Console'da durdu. Claude Desktop'ın gerçek ayarında Unity girdisi bulunamadı.
 
 ---
 ## Kural dosyası: projeye bırakılan brifing

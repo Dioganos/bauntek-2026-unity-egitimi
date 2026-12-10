@@ -60,6 +60,43 @@
     });
     flipRaf = els.length ? setTimeout(flipStep, 16) : 0;
   }
+  // ---------------------------------------------------------------- videolar
+  // Base64 veri <script id="vdN"> içinde durur; ilk gösterimde Blob URL'ye çevrilir. Slayt görününce oynar, çıkınca durur.
+  var vidUrls = {};
+  function vidUrl(id) {
+    if (vidUrls[id]) return vidUrls[id];
+    var el = document.getElementById('vd' + id);
+    if (!el) return '';
+    var bin = atob(el.textContent.trim());
+    var arr = new Uint8Array(bin.length);
+    for (var k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
+    vidUrls[id] = URL.createObjectURL(new Blob([arr], { type: 'video/mp4' }));
+    return vidUrls[id];
+  }
+  function vidSync() {
+    slides.forEach(function (s, i) {
+      $$('video[data-vid]', s).forEach(function (v) {
+        if (i === cur) {
+          if (!v.getAttribute('src')) v.src = vidUrl(v.getAttribute('data-vid'));
+          var p = v.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (v.getAttribute('src')) {
+          v.pause();
+          v.muted = true;
+        }
+      });
+    });
+  }
+  document.addEventListener('click', function (e) {
+    var box = e.target.closest ? e.target.closest('.vid.vsnd') : null;
+    if (!box || !box.closest('.slide.cur')) return;
+    var v = $('video', box);
+    v.muted = !v.muted;
+    if (!v.muted) v.currentTime = 0;
+    box.classList.toggle('on', !v.muted);
+    var p = v.play();
+    if (p && p.catch) p.catch(function () {});
+  });
   function startFlips() {
     $$('.flip', slides[cur]).forEach(function (el) { el._t0 = null; });
     if (!flipRaf) flipRaf = setTimeout(flipStep, 0);
@@ -184,6 +221,7 @@
     updateNotes();
     pwUpdate();
     startFlips();
+    vidSync();
     if (bbtn.num) syncBar();
   }
   function next() {
@@ -259,7 +297,7 @@
       c.removeAttribute('id');
       c.classList.remove('cur');
       $$('[id]', c).forEach(function (x) { x.removeAttribute('id'); });
-      $$('.note,input', c).forEach(function (x) { x.remove(); });
+      $$('.note,input,video', c).forEach(function (x) { x.remove(); });
       inner.appendChild(c);
       th.appendChild(inner);
       var n = document.createElement('span');

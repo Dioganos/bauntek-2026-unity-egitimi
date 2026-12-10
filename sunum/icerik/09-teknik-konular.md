@@ -929,3 +929,38 @@ süre: 2
 
 **Konuşmacı notu:**
 Frame Debugger'da sonucu geriye sararak hangi olayda bozulduğunu bul. Render Graph'ın Unity 6.3 projelerinde varsayılan olduğunu ve eski `Execute` tabanlı Renderer Feature rehberlerinin çalışmayabileceğini söyle. Web build'e Frame Debugger bağlantısı doğrulanmadığı için çizim sorunlarını editörde teşhis et; dersten önce hedef projede araç menülerini kontrol et.
+
+---
+## Nerelerde takılabilirsiniz? (1/2): Tıklama ve arayüz
+tür: anlatım
+süre: 3
+
+- 3D objeye tıklanmıyor → Event System, kamerada Physics Raycaster ve objede Collider birlikte şart. Biri eksikse Unity uyarı vermez.
+- Event Trigger listesinde fonksiyon görünmüyor → Fonksiyon public değildir; public yap.
+- UI Builder'da kutu ekranı kaplıyor → UI Builder, Library'den sürüklenen Visual Element'e doğrudan Flex Grow 1 yazar; stil dosyasındaki yüksekliği ezer. Inspector > Flex > Grow'a sağ tık > Unset seç. Viewport'ta kenarından sürükleyerek boyutlandırmak da öğeye doğrudan Width yazar; aynı yolla Unset seç.
+- UI Builder sağlam dosyayı “invalid UXML” diyerek açmıyor → Bağlı dosya Unity dışından silinince veya taşınınca eski hata işareti kalır. Project'te dosyaya sağ tık > Reimport seç. Dosyaları Explorer'dan değil, Unity'nin Project penceresinden sil ve taşı.
+- Köşedeki UI yarım görünüyor → Game penceresinde Scale 1x'i aşınca görüntü yakınlaşır, kenarlar kesilir. Scale'i 1x'e çek; UI'a kenar boşluğu ver.
+
+**Terimler**
+- **Visual Element** — UI Builder ve UI Toolkit'te arayüzün her kutusunu temsil eden öğe.
+- **Reimport** — Unity'de bir asset'i diskten yeniden okuyup içe aktarma işlemi.
+
+**Konuşmacı notu:**
+Tıklama için gereken üç parçayı göster; biri eksikken uyarı gelmediğine dikkat çek. Fonksiyonu public yapıp Event Trigger listesini tekrar aç. Kutunun Grow ve Width değerlerini Unset ile temizle. Sağlam dosyada kalan hata işaretini Reimport ile gider; Project içinden taşıma ve silmeyi göster. Game penceresinde Scale'i değiştir; kenar boşluğunu göster.
+
+---
+## Nerelerde takılabilirsiniz? (2/2): Ses, saydam, ışık ve materyal
+tür: anlatım
+süre: 3
+
+- Animation Event çalışıyor ama ses yok → Sesi çalan bileşende ses listesi ya da Audio Source alanı boş; script uyarısız çıkar. Bu alanları doldur.
+- Saydam obje yanlış objenin önüne çiziliyor → Saydamlar, obje merkezinin kameraya uzaklığına göre sıralanır. İçteki objeye Sorting Priority -1 veya dıştakine +1 ver.
+- Local Volume, örneğin Sphere Volume, çalışmıyor gibi → Bölgeyi boyamaz; kamera Collider'ın içine girince bütün ekranı değiştirir. Local Volume'a Global Volume'dan yüksek Priority ver.
+- Havadaki ışık huzmesi görünmüyor → URP'de hazır volumetrik ışık yok; HDRP'de var. Sahte ışık konisi ya da eklenti kullan.
+- Materyal pembe görünüyor → Shader projenin render pipeline'ıyla uyumsuz. HDRP veya Built-in için yazılmış Shader, URP'de uyumsuz olabilir; URP sürümünü kullan.
+
+**Terimler**
+- **Animation Event** — animasyon kareine bağlı, belirli anda script fonksiyonunu çağıran olay.
+
+**Konuşmacı notu:**
+Ses listesi ve Audio Source alanını kontrol ederek sesi dene. İçteki saydam objenin Sorting Priority değerini -1 yap. Kamerayı Local Volume Collider'ının içine taşı; Priority farkını göster. URP'de sahte ışık konisini göster; HDRP'deki hazır volumetrik ışığı belirt. Pembe materyalde Shader'ı URP sürümüyle değiştir. Unity'de birçok hata sessizdir, Console boş kalır; önce gerekli parçaların hepsinin yerinde olup olmadığına bak.

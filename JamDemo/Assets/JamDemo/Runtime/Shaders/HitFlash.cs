@@ -1,10 +1,11 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace JamDemo
 {
     /// <summary>JamDemo/HitFlash shader'ının _FlashAmount değerini 1'den 0'a söndürür.</summary>
     [RequireComponent(typeof(Renderer))]
-    public class HitFlash : MonoBehaviour, IClickable
+    public class HitFlash : MonoBehaviour, IPointerClickHandler
     {
         static readonly int FlashId = Shader.PropertyToID("_FlashAmount");
 
@@ -27,7 +28,7 @@ namespace JamDemo
             Apply(1f);
         }
 
-        public void OnClicked(RaycastHit hit)
+        public void OnPointerClick(PointerEventData eventData)
         {
             if (flashOnClick) Flash();
         }

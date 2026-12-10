@@ -5,7 +5,9 @@ using System.Linq;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.UI;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
@@ -17,7 +19,7 @@ namespace JamDemo.EditorTools
     /// <summary>
     /// Tüm demo sahnelerini, materyalleri, prefab'ları, Volume Profile'ları ve UI varlıklarını üretir.
     /// Menü: Jam Demo/Sahneleri Oluştur. CLI: -executeMethod JamDemo.EditorTools.SceneBuilder.BuildAllScenes
-    /// Her çalıştırmada Scenes ve Generated klasörleri sıfırdan kurulur.
+    /// Her çalıştırmada Generated klasörü sıfırdan kurulur; Scenes'te yalnız üreticinin kendi sahneleri yeniden yazılır.
     /// </summary>
     public static partial class SceneBuilder
     {
@@ -47,7 +49,7 @@ namespace JamDemo.EditorTools
 
             EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
             RemoveTemplateContent();
-            ResetFolder(ScenesDir);
+            CleanOwnScenes(ScenesDir);
             ResetFolder(GenDir);
             foreach (var dir in new[] { MatDir, PrefabDir, ProfileDir, TexDir, UiGenDir, AnimDir, MeshDir }) EnsureFolder(dir);
 
@@ -90,6 +92,25 @@ namespace JamDemo.EditorTools
             // Readme.asset önce silinir; script'i TutorialInfo içinde olduğu için sonra yüklenemez.
             foreach (var path in new[] { "Assets/Readme.asset", "Assets/Scenes", "Assets/TutorialInfo" })
             {
+                if (!string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(path, AssetPathToGUIDOptions.OnlyExistingAssets)))
+                    AssetDatabase.DeleteAsset(path);
+            }
+        }
+
+        /// <summary>Üreticinin ürettiği sahne adları. Silme ve kaydetme bu listeye bağlı; başka dosyaya dokunulmaz.</summary>
+        public static readonly string[] SceneNames =
+        {
+            "00_Menu", "01_ComponentMantigi", "02_UIToolkit", "03_DOTween", "04_Shader",
+            "05_PostProcess", "06_JuiceAcKapa", "07_Animasyon", "08_Karakter"
+        };
+
+        /// <summary>Sahne klasörünü kurar; içinde yalnız üreticinin kendi sahne dosyalarını siler. Üretim ScenesDir geçer.</summary>
+        public static void CleanOwnScenes(string scenesDir)
+        {
+            EnsureFolder(scenesDir);
+            foreach (var name in SceneNames)
+            {
+                string path = $"{scenesDir}/{name}.unity";
                 if (!string.IsNullOrEmpty(AssetDatabase.AssetPathToGUID(path, AssetPathToGUIDOptions.OnlyExistingAssets)))
                     AssetDatabase.DeleteAsset(path);
             }
@@ -158,6 +179,7 @@ namespace JamDemo.EditorTools
 
         static string SaveScene(Scene scene, string name)
         {
+            if (Array.IndexOf(SceneNames, name) < 0) throw new InvalidOperationException($"Sahne SceneNames listesinde yok: {name}");
             string path = $"{ScenesDir}/{name}.unity";
             if (!EditorSceneManager.SaveScene(scene, path)) throw new InvalidOperationException($"Sahne kaydedilemedi: {path}");
             return path;
@@ -254,6 +276,18 @@ namespace JamDemo.EditorTools
             Set(overlay, "hints", hints);
             Set(overlay, "styleSheet", overlayStyle);
             return overlay;
+        }
+
+        /// <summary>
+        /// 3D objelere tıklama: kameraya PhysicsRaycaster, sahneye tek EventSystem.
+        /// Tıklanacak objede Collider ve IPointerClickHandler olmalı.
+        /// </summary>
+        static void AddClickInput(Camera cam)
+        {
+            cam.gameObject.AddComponent<PhysicsRaycaster>();
+            var go = new GameObject("EventSystem");
+            go.AddComponent<EventSystem>();
+            go.AddComponent<InputSystemUIInputModule>();
         }
 
         static GameObject CreateSystems()

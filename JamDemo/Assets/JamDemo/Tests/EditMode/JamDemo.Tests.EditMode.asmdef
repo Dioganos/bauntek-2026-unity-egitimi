@@ -3,6 +3,9 @@
     "rootNamespace": "JamDemo.Tests",
     "references": [
         "JamDemo.Runtime",
+        "JamDemo.Editor",
+        "Unity.InputSystem",
+        "UnityEngine.UI",
         "UnityEngine.TestRunner",
         "UnityEditor.TestRunner"
     ],

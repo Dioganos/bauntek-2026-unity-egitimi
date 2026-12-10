@@ -1,14 +1,15 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace JamDemo
 {
     /// <summary>Tıklanınca spawner'a toplandığını bildirir.</summary>
-    public class JuiceOrb : MonoBehaviour, IClickable
+    public class JuiceOrb : MonoBehaviour, IPointerClickHandler
     {
         public JuiceSpawner Spawner { get; set; }
         public bool Collected { get; private set; }
 
-        public void OnClicked(RaycastHit hit)
+        public void OnPointerClick(PointerEventData eventData)
         {
             if (Collected || Spawner == null) return;
             Collected = true;

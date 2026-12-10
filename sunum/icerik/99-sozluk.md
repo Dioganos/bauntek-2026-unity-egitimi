@@ -1,8 +1,10 @@
 # SÖZLÜK
 
 - **1-bit** — görüntüyü iki renkle kuran ve ara tonları desenlerle anlatan görsel stil.
+- **Animation Event** — animasyon kareine bağlı, belirli anda script fonksiyonunu çağıran olay.
 - **Asset** — projedeki model, doku, ses, script veya prefab gibi dosya.
 - **Asset Store** — hazır asset ve araçların sunulduğu Unity mağazası.
+- **Audio Source** — Ses çalan Unity bileşeni.
 - **Batchmode** — Unity Editörü'nü kullanıcı etkileşimi beklemeden çalıştırma modu.
 - **Build** — projeden oyuncunun çalıştırabileceği oyun çıktısı üretme işlemi.
 - **Built-in** — Unity'nin eski yerleşik render pipeline'ı.
@@ -15,6 +17,8 @@
 - **Core loop** — oyuncunun oyun boyunca tekrar ettiği ana eylem döngüsü.
 - **Cozy** — rahatlık ve sakinlik hissini öne çıkaran oyun yaklaşımı.
 - **EditMode test** — oyun çalışmadan editör ortamında yürütülen otomatik test.
+- **Event System** — hazır tıklama sistemi için sahnede bulunması gereken nesne.
+- **Event Trigger** — objede PointerClick gibi olaylara kodsuz fonksiyon bağlamayı sağlayan bileşen.
 - **Flat shading** — her yüzeyi tek normal yönüyle aydınlatan köşeli gölgeleme yöntemi.
 - **Game** — oyuncunun kameradan göreceği oyun görüntüsü.
 - **Game feel** — girdilerin oyuncuda oluşturduğu hareket, görüntü ve ses hissi.
@@ -28,9 +32,11 @@
 - **Hierarchy** — açık sahnedeki GameObject'lerin üst-alt ilişkili listesi.
 - **Import ayarı** — dışarıdan gelen asset'in Unity'ye nasıl alınacağını belirleyen ayar.
 - **Input System** — cihaz girdilerini eylemler üzerinden yöneten Unity paketi.
+- **InputSystemUIInputModule** — Event System için kullanılan giriş modülü.
 - **Inspector** — seçili nesnenin component ve alanlarını gösteren panel.
 - **Inspector değeri** — bir component'in Inspector üzerinden düzenlenen alanı.
 - **Instance** — bir prefab'dan sahneye yerleştirilmiş örnek.
+- **IPointerClickHandler** — tıklamayı kodla karşılamak için script'e eklenen, OnPointerClick ile kullanılan arayüz.
 - **Iteration** — dene, gözle, değiştir ve yeniden dene döngüsü.
 - **Juice** — mekaniği daha okunur ve tatmin edici yapan geri bildirim katmanları.
 - **Log** — işlem sırasında oluşan bilgi, uyarı ve hataların kaydı.
@@ -42,6 +48,7 @@
 - **OpenUPM** — topluluk Unity paketleri için kullanılan bağımsız kayıt kaynağı.
 - **Outline** — nesnenin dış sınırını belirginleştiren çizgi efekti.
 - **Package Manager** — Unity paketlerini ekleyen, kaldıran ve gösteren editör penceresi.
+- **Physics Raycaster** — hazır sistemle 3D objelere tıklamak için kameraya eklenen bileşen.
 - **Pixel art** — görüntüyü tek tek yerleştirilen piksellerle kuran görsel stil.
 - **Pixel Perfect Camera** — pikselleri sabit ölçekte ve keskin gösteren Unity kamera bileşeni.
 - **Pipeline** — bir işin girdiden sonuca kadar geçtiği üretim hattı.
@@ -59,6 +66,7 @@
 - **Project** — diskteki asset'leri gösteren Unity paneli.
 - **Prototype** — bir fikri hızlıca sınayan erken sürüm.
 - **Referans** — bir asset ya da component'in başka bir nesneyi işaret eden bağlantısı.
+- **Reimport** — Unity'de bir asset'i diskten yeniden okuyup içe aktarma işlemi.
 - **Render pipeline** — sahnedeki veriyi ekrandaki kareye dönüştüren çizim sistemi.
 - **Rigidbody** — nesneyi fizik simülasyonuna katan component.
 - **Scene** — bir oyun bölümündeki GameObject düzenini saklayan dosya ve editör görünümü.
@@ -76,6 +84,7 @@
 - **URP** — Unity'nin genel amaçlı Universal Render Pipeline'ı.
 - **Vertex jitter** — mesh köşelerini düşük hassasiyetli konumlara kaydıran titreşim efekti.
 - **Vertical slice** — temel deneyimi baştan sona küçük ölçekte gösteren çalışır parça.
+- **Visual Element** — UI Builder ve UI Toolkit'te arayüzün her kutusunu temsil eden öğe.
 - **Voxel art** — dünyayı küçük küplerden oluşan 3B piksellerle kuran görsel stil.
 - **Yaşam döngüsü** — Unity'nin script fonksiyonlarını belirli anlarda çağırma düzeni.
 
@@ -86,9 +95,12 @@
 - **API** — kod parçalarının birbirini kullanmasını sağlayan sınıf, yöntem ve kurallar bütünü.
 - **asset** — oyunda kullanılan görsel, ses, model, animasyon veya başka içerik dosyası.
 - **build** — Unity projesinden oynanabilir uygulama üretme işlemi.
+- **Claude Code** — Unity MCP bağlantısını elle eklediğin ajan istemcisi.
+- **Claude Desktop** — `unity mcp configure claude` komutuyla yapılandırılan masaüstü istemcisi.
 - **commit** — projenin belirli bir anını Git geçmişine kaydeden sürüm kontrol noktası.
 - **component** — bir GameObject'e davranış veya özellik ekleyen Unity parçası.
 - **Console** — Unity'nin hata, uyarı ve bilgi mesajlarını gösteren penceresi.
+- **CoplayDev MCP for Unity** — Unity için yaklaşık 50 araç sunan, MIT lisanslı topluluk MCP seçeneği.
 - **debug** — hatanın nedenini bulup düzeltme süreci.
 - **Git** — dosya değişikliklerini geçmiş hâlinde kaydeden sürüm kontrol sistemi.
 - **GUID** — Unity'nin asset referanslarını bağladığı benzersiz kimlik.
@@ -113,6 +125,7 @@
 - **uGUI** — Canvas tabanlı eski Unity arayüz sistemi.
 - **UI Toolkit** — UXML, USS ve VisualElement kullanan Unity arayüz sistemi.
 - **URP** — Universal Render Pipeline; farklı cihazlara ölçeklenen modern Unity görüntü oluşturma hattı.
+- **winget** — CLI kurulumunda kullandığın Windows paket yöneticisi.
 - **`.meta` dosyası** — Unity asset'inin kimliğini ve içe aktarma ayarlarını tutan eş dosya.
 
 # SÖZLÜK

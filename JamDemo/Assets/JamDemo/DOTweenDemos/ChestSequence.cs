@@ -1,11 +1,12 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 namespace JamDemo.Tweening
 {
     /// <summary>Sequence ile sandık açılışı: hazırlık, açılma, zıplama, ödül.</summary>
-    public class ChestSequence : MonoBehaviour, IClickable
+    public class ChestSequence : MonoBehaviour, IPointerClickHandler
     {
         [SerializeField] Transform lidPivot;
         [SerializeField] Transform reward;
@@ -32,7 +33,7 @@ namespace JamDemo.Tweening
             if (keyboard != null && keyboard[key].wasPressedThisFrame) Play();
         }
 
-        public void OnClicked(RaycastHit hit) => Play();
+        public void OnPointerClick(PointerEventData eventData) => Play();
 
         public void Play()
         {

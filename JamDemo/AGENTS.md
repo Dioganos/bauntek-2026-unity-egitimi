@@ -13,7 +13,7 @@ AI kod asistanları için proje kuralları. Kısa tut, burada yazanı uygula.
 - `Assets/JamDemo/Runtime`: oyun kodu (asmdef: `JamDemo.Runtime`).
 - `Assets/JamDemo/Editor`: editör araçları, sahne üretici, build script.
 - `Assets/JamDemo/Shaders`: el yazımı URP HLSL.
-- `Assets/JamDemo/Generated`, `Assets/JamDemo/Scenes`: üretici çıktısı. Elle düzenleme; `Jam Demo/Sahneleri Oluştur` siler ve yeniden kurar.
+- `Assets/JamDemo/Generated`, `Assets/JamDemo/Scenes`: üretici çıktısı. Elle düzenleme; `Jam Demo/Sahneleri Oluştur` Generated'ı siler ve yeniden kurar; Scenes'te yalnız kendi 00–08 sahnelerini yeniden yazar, başka dosyaya dokunmaz.
 - `Library/`, `Temp/`, `Packages/` içindeki paket dosyaları: dokunma.
 
 ## Kod kuralları

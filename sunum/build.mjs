@@ -261,10 +261,11 @@ function parseSlideBody(slide, raw) {
     }
 
     let m;
-    if ((m = t.match(/^(tür|süre|ek)\s*:\s*(.+)$/i)) && !list && !para) {
+    if ((m = t.match(/^(tür|süre|ek|video)\s*:\s*(.+)$/i)) && !list && !para) {
       const key = m[1].toLocaleLowerCase('tr');
       const val = m[2].trim();
-      if (key === 'tür') slide.type = val.toLocaleLowerCase('tr');
+      if (key === 'video') slide.videos.push(val);
+      else if (key === 'tür') slide.type = val.toLocaleLowerCase('tr');
       else if (key === 'süre') slide.dur = parseFloat(val.replace(',', '.')) || 0;
       else slide.ek = /^(evet|yes|true|1)$/i.test(val);
       continue;
@@ -419,7 +420,7 @@ function parseAll() {
           sections.push(section);
           warn(`${where}: bölüm başlığından önce slayt`);
         }
-        cur = { title: m[1].trim(), file: path.basename(file), section, where, type: '', dur: 0, ek: false, terms: [], note: [], blocks: [] };
+        cur = { title: m[1].trim(), file: path.basename(file), section, where, type: '', dur: 0, ek: false, terms: [], note: [], blocks: [], videos: [] };
         return;
       }
       if (/^---+\s*$/.test(line)) return;
@@ -609,8 +610,39 @@ function frameHtml(it, alt, e) {
   return `<div class="fr${hl ? ' hl' : ''}" style="${ar}"><img src="${uri}" alt="${esc(alt)}"${dim}>${hl}</div>`;
 }
 
+// ---- Videolar (video/ klasörü) ----
+// md sözdizimi: "video: video/dosya.mp4" ya da "video: video/dosya.mp4 | Etiket | ses" (ses: tıklayınca sesli oynar)
+// Dosya base64 olarak sayfa sonuna gömülür; tarayıcıda ilk gösterimde Blob URL'ye çevrilir.
+const VIDS = new Map();
+const VID_LIMIT = 30 * 1024 * 1024;
+function videoFigure(slide) {
+  const frames = [];
+  for (const spec of slide.videos) {
+    const [rel, label, flag] = spec.split('|').map((x) => x.trim());
+    const p = path.join(HERE, rel);
+    if (!fs.existsSync(p)) {
+      warn(`${slide.where}: video yok ${rel}`);
+      continue;
+    }
+    if (!VIDS.has(rel)) VIDS.set(rel, { id: VIDS.size, buf: fs.readFileSync(p) });
+    const v = VIDS.get(rel);
+    const lab = label || (/-sonuc\.\w+$/i.test(rel) ? 'Sonuç' : 'Yapım');
+    const sound = /^ses$/i.test(flag || '');
+    frames.push(
+      `<div class="vid${sound ? ' vsnd' : ''}"><video data-vid="${v.id}" muted loop playsinline preload="none"${sound ? ' data-sound="1"' : ''}></video><span class="vlab">${esc(lab)}${sound ? ' · tıkla: ses' : ''}</span></div>`
+    );
+  }
+  if (!frames.length) return null;
+  slide.figFiles = slide.videos;
+  return { placement: 'side', html: `<figure class="fig fig-side fig-video"><div class="vids n${frames.length}">${frames.join('')}</div></figure>`, cap: '' };
+}
+
 // slayt için manifest görseli: { html, placement } ya da null
 function figureFor(slide) {
+  if (slide.videos.length) {
+    FIG.used.add(`${slide.file}|${slide.title}`);
+    return videoFigure(slide);
+  }
   let list = FIG.entries.get(`${slide.file}|${slide.title}`);
   if (!list && DEMO_TITLE[slide.title]) {
     // manifestte girdisi olmayan yeni slaytlar: demo ekran görüntüsü, manifest-jamdemo.json'daki scene/state alanlarına göre bulunur
@@ -855,6 +887,7 @@ ${body}
 <div id="toast" hidden></div>
 </div></div>
 <div id="notes" hidden></div>
+${[...VIDS.values()].map((v) => `<script type="text/plain" id="vd${v.id}">${v.buf.toString('base64')}</script>`).join('\n')}
 <script>
 ${widgets}
 </script>
@@ -866,6 +899,9 @@ ${app}
 `;
   fs.writeFileSync(OUT, html);
 
+  const vidBytes = [...VIDS.values()].reduce((a, v) => a + v.buf.length, 0);
+  console.log(`video: ${VIDS.size} dosya, ${(vidBytes / 1024 / 1024).toFixed(1)} MB (base64 ile ${((vidBytes * 1.34) / 1024 / 1024).toFixed(1)} MB)`);
+  if (vidBytes > VID_LIMIT) console.log(`UYARI: gömülü videolar ${VID_LIMIT / 1024 / 1024} MB sınırını aştı`);
   const types = {};
   slides.forEach((s) => (types[s.type] = (types[s.type] || 0) + 1));
   const embedded = slides.flatMap((s) => s.media?.embedded || []);

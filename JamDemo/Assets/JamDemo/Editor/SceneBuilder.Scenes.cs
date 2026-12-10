@@ -297,7 +297,7 @@ namespace JamDemo.EditorTools
         {
             var scene = NewScene();
             var cam = CreateCamera(new Vector3(1f, 10f, -12f), new Vector3(42f, 0f, 0f), true);
-            cam.gameObject.AddComponent<ClickRaycaster>();
+            AddClickInput(cam);
             CreateSun();
             CreateSystems();
 
@@ -413,7 +413,7 @@ namespace JamDemo.EditorTools
         {
             var scene = NewScene();
             var cam = CreateCamera(new Vector3(0f, 2.6f, -10.5f), new Vector3(9f, 0f, 0f), true);
-            cam.gameObject.AddComponent<ClickRaycaster>();
+            AddClickInput(cam);
             // Su shader'ı Scene Depth okur; URP Asset ayarından bağımsız olarak bu kamerada açık olsun.
             cam.GetUniversalAdditionalCameraData().requiresDepthOption = CameraOverrideOption.On;
             CreateSun();
@@ -779,7 +779,7 @@ namespace JamDemo.EditorTools
             var scene = NewScene();
             var cam = CreateCamera(new Vector3(0f, 11f, -10f), new Vector3(52f, 0f, 0f), false);
             var shake = cam.gameObject.AddComponent<CameraShake>();
-            cam.gameObject.AddComponent<ClickRaycaster>();
+            AddClickInput(cam);
             CreateSun();
             var systems = CreateSystems();
 
