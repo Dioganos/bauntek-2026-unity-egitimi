@@ -127,7 +127,7 @@ süre: 2
 unity pipeline install
 unity mcp configure --list
 unity mcp configure claude
-claude mcp add unity -- unity mcp --tool-groups --project-path C:\Users\emirc\Desktop\jamlesson\JamEmpty
+claude mcp add unity -- unity mcp --tool-groups --project-path <proje-klasörü>
 ```
 
 - `unity pipeline install` Pipeline paketini ekler. `unity projects create` paketi zaten ekler. Bu durumda “already installed” der.
