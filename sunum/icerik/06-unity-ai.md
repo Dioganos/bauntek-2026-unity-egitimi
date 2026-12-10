@@ -127,11 +127,13 @@ süre: 2
 unity pipeline install
 unity mcp configure --list
 unity mcp configure claude
+claude mcp add unity -- unity mcp --tool-groups --project-path C:\Users\emirc\Desktop\jamlesson\JamEmpty
 ```
 
-- İlk satır Pipeline paketini ekler. `unity projects create` paketi zaten ekler; bu durumda kurulum komutu "already installed" der.
-- İkinci satır desteklenen istemcileri listeler. Claude Code'u "manual" gösterir.
-- Üçüncü satır Claude Desktop'u yapılandırır. Claude Code'u kurmaz; MCP bağlantısını Claude Code'a elle ekle.
+- `unity pipeline install` Pipeline paketini ekler. `unity projects create` paketi zaten ekler. Bu durumda “already installed” der.
+- `unity mcp configure --list` istemcileri listeler. Claude Code’u “manual” gösterir.
+- `unity mcp configure claude` Claude Desktop içindir. Claude Code için bağlantıyı son satırdaki komutla elle ekle.
+- Son satır bağlantıyı Claude Code’a yalnız JamEmpty klasörü için kaydeder. `claude mcp get unity` çıktısı local kapsamı doğrular. Tür `stdio`, komut `unity`, argümanlar `mcp --tool-groups --project-path <proje yolu>` olarak görünür. Ajan 2’yi bundan sonra aç.
 - Kayıtta ajan, Claude Desktop'ın gerçek ayarlarında Unity girdisi bulamadı. Claude Desktop ayarını ayrıca kontrol et.
 
 **Konuşmacı notu:**
