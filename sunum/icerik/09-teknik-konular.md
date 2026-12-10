@@ -194,6 +194,28 @@ Bu kurallar duraklatma panelinin ölçeğini kısa bir geri taşma eğrisiyle de
 Önce can barı kuralını göster. Duration değerini sıfırlayınca hareket kaybolur. Sonra 0.3 saniyeyi geri getir. Duraklatma seçicisinin adını demo dosyasında dersten önce kontrol et.
 
 ---
+## HUD verisinin kaynaktan ekrana akışı
+tür: anlatım
+süre: 2
+ek: evet
+
+- HudData adlı ScriptableObject sınıfında Health ve Score bulunur. İkisi de [CreateProperty] ile binding'e açıktır. Değer değişiklikleri INotifyBindablePropertyChanged ile bildirilir.
+- Project'te sağ tık > Create > Jam Demo > HUD Data yoluyla tek asset oluşturulur. Kodda static yoktur. Herkes aynı dosyayı gösterdiği için tek nesne gibi davranır.
+- Aynı asset, UI Builder binding panelinin Data Source'una ve HudController'ın veri alanına verilir. UXML yalnız proje dosyalarını gösterebilir. Sahnedeki objeyi gösteremediği için veri kaynağı asset olmak zorundadır.
+- Asıl değerler, sahnedeki oyuncu istatistik objesinin Health ve ScoreCounter bileşenlerinden gelir. HudController başlangıçta bunları asset'e yazar. Asset sahneyi tanıyamadığı için bu köprü gereklidir.
+- HudController, bileşenlerin olaylarını dinler. Her değişimde asset'i günceller. Asset değişince bağlı Label'lar kendiliğinden yenilenir.
+- Asset'te Inspector'dan girilen değer yoktur. Değerler kaydedilmez. Play'den çıkınca asset değişmiş kalmaz.
+
+**Terimler**
+
+- **ScriptableObject** — Projede asset olarak oluşturulabilen veri sınıfı.
+- **Data Source** — Binding'in değerleri okuduğu veri kaynağı.
+- **Binding** — Veri değişikliklerini bağlı arayüz öğelerine yansıtan bağlantı.
+
+**Konuşmacı notu:**
+Gösterimi 02_UIToolkit sahnesinde yap. Yalnız “DATA BINDING” panelindeki iki yazı binding ile çalışır. Üstteki skor yazısını ve can barını script doğrudan değiştirir. İki yöntem bilerek yan yana gösterilir.
+
+---
 ## Veriyi ekrana bağlamak
 tür: anlatım
 süre: 2

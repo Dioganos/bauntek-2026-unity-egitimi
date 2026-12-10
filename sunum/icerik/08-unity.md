@@ -247,7 +247,7 @@ süre: 3
 - **Threshold** — her animasyonun karışımdaki konumunu belirleyen eşik.
 
 **Konuşmacı notu:**
-Threshold değerlerinin Idle, Walk ve Run ağırlıklarını nasıl etkilediğini göster. Damping ile `Speed` değişimini yumuşat. 1D ve 2D yapıyı tek örnekle ayır. Compute Thresholds davranışını dersten önce editörde dene.
+Threshold değerlerinin Idle, Walk ve Run ağırlıklarını nasıl etkilediğini göster. Damping ile `Speed` değişimini yumuşat. 1D ve 2D yapıyı tek örnekle ayır. Compute Thresholds davranışını dersten önce editörde dene. Öğrenci sorarsa, script’in kurduğu Locomotion’un gizleme bayrağı kapalı olduğundan Project’te controller’ın oku altında göründüğünü söyle. Elle eklenen Blend Tree, state ve transition’lar gibi gizlidir; arayüzde görünürlük ayarı yoktur. Çalışma farkı yoktur; görünen blend tree’yi başka state’in Motion alanına sürükleyebilirsin.
 
 ---
 ## Demo: küpten karaktere animasyon

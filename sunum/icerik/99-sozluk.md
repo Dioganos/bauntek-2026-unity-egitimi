@@ -149,6 +149,7 @@
 - **Append** — Tween'i bir Sequence'in sonuna ekleyen işlem.
 - **asset** — Unity Project penceresindeki model, texture, script veya material gibi dosya.
 - **AutoKill** — Tween bitince otomatik silinmesini sağlayan DOTween davranışı.
+- **Binding** — Veri değişikliklerini bağlı arayüz öğelerine yansıtan bağlantı.
 - **BindingMode.ToTarget** — Veriyi kaynaktan arayüze taşıyan tek yönlü bağlama modu.
 - **Blackboard** — Shader Graph property'lerinin listelendiği panel.
 - **Blend Distance** — Local Volume etkisinin sınırda yumuşakça karıştığı uzaklık.
@@ -168,6 +169,7 @@
 - **CreateProperty** — C# özelliğini UI Toolkit bağlama sistemine görünür yapan etiket.
 - **culling** — Kameranın görmediği objeleri çizim listesinden çıkarma.
 - **data binding** — Veri değişince arayüzü otomatik güncelleyen bağlantı.
+- **Data Source** — Binding'in değerleri okuduğu veri kaynağı.
 - **damping** — Bir Parameter değerindeki ani değişimi zamana yayarak yumuşatan ayar.
 - **depth buffer / Z-buffer** — Her pikselde kameraya en yakın yüzeyin uzaklığını tutan tampon.
 - **Depth of Field** — Odak dışındaki alanları bulanıklaştıran post-process efekti.
