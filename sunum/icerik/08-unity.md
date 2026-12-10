@@ -229,6 +229,27 @@ süre: 3
 Event'i görsel hareket ile oyun tepkisini eşleştirmek için kullan. Çekiç daha hedefe varmadan sesi çalarsa etkinin zayıfladığını göster. Fonksiyon adı ile parametre tipi eşleşmelidir. Uyarı metnini ve fonksiyon görünürlüğünü dersten önce editörde dene.
 
 ---
+## Blend Tree: animasyonları yumuşak karıştır
+tür: anlatım
+süre: 3
+
+- Animator Controller, karakterin state'lerini ve aralarındaki transition'ları yönetir.
+- Parameter, oyun kodundan gelen `Speed` gibi bir değeri Animator'a taşır.
+- Karışım süresi olmayan transition, animasyonu bir anda değiştirir.
+- Blend Tree, animasyonları Parameter değerine göre farklı ağırlıklarla karıştırır.
+- 1D tek ekseni, 2D iki ekseni kullanır.
+- Jamde 1D yürüme ve koşmayı, 2D ise hareket yönlerini karıştırabilir.
+
+**Terimler**
+- **Animator Controller** — state, transition ve Parameter akışını yöneten asset.
+- **Parameter** — Animator davranışını oyun verisiyle kontrol eden değer.
+- **Blend Tree** — birden çok animasyonu Parameter değerine göre karıştıran yapı.
+- **Threshold** — her animasyonun karışımdaki konumunu belirleyen eşik.
+
+**Konuşmacı notu:**
+Threshold değerlerinin Idle, Walk ve Run ağırlıklarını nasıl etkilediğini göster. Damping ile `Speed` değişimini yumuşat. 1D ve 2D yapıyı tek örnekle ayır. Compute Thresholds davranışını dersten önce editörde dene.
+
+---
 ## Demo: küpten karaktere animasyon
 tür: demo
 süre: 6
@@ -237,6 +258,7 @@ süre: 6
 - Dönen küpte Dopesheet ile Curves görünümünü karşılaştır.
 - Çekiç vuruşunda Event ile ses, parçacık ve kamera sarsıntısını tetikle.
 - `08_Karakter` sahnesinde Idle ve Walk arasında geçiş yap.
+- `08_Karakter` sahnesinde Blend Tree ile doğrudan geçişi karşılaştır.
 - Aynı animasyonu ikinci Humanoid karakterde oynatarak retargeting'i göster.
 - Generic modeli ve yürüyüşteki adım sesi Event'lerini karşılaştır.
 

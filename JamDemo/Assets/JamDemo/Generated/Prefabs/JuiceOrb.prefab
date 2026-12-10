@@ -1,6 +1,6 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
---- !u!1 &6997134100527282075
+--- !u!1 &8080557972214374988
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -8,12 +8,12 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 277963884454748435}
-  - component: {fileID: 1656846022425570886}
-  - component: {fileID: 684807556513143874}
-  - component: {fileID: 5550588566425117404}
-  - component: {fileID: 1906705633684909995}
-  - component: {fileID: 272124358291361487}
+  - component: {fileID: 3936521256565865213}
+  - component: {fileID: 281511778351610059}
+  - component: {fileID: 3461294459262426646}
+  - component: {fileID: 1295988742119034416}
+  - component: {fileID: 680538503026938111}
+  - component: {fileID: 4854083670957565364}
   m_Layer: 0
   m_Name: JuiceOrb
   m_TagString: Untagged
@@ -21,13 +21,13 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &277963884454748435
+--- !u!4 &3936521256565865213
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6997134100527282075}
+  m_GameObject: {fileID: 8080557972214374988}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -36,21 +36,21 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &1656846022425570886
+--- !u!33 &281511778351610059
 MeshFilter:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6997134100527282075}
+  m_GameObject: {fileID: 8080557972214374988}
   m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!135 &684807556513143874
+--- !u!135 &3461294459262426646
 SphereCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6997134100527282075}
+  m_GameObject: {fileID: 8080557972214374988}
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -65,13 +65,13 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
---- !u!23 &5550588566425117404
+--- !u!23 &1295988742119034416
 MeshRenderer:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6997134100527282075}
+  m_GameObject: {fileID: 8080557972214374988}
   m_Enabled: 1
   m_CastShadows: 1
   m_ReceiveShadows: 1
@@ -114,13 +114,13 @@ MeshRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_AdditionalVertexStreams: {fileID: 0}
---- !u!114 &1906705633684909995
+--- !u!114 &680538503026938111
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6997134100527282075}
+  m_GameObject: {fileID: 8080557972214374988}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 9c67ec7964674a14a8f67010258c7bd4, type: 3}
@@ -128,13 +128,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: JamDemo.Runtime::JamDemo.HitFlash
   duration: 0.12
   flashOnClick: 0
---- !u!114 &272124358291361487
+--- !u!114 &4854083670957565364
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6997134100527282075}
+  m_GameObject: {fileID: 8080557972214374988}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8ea899632db4dfc478b45ad0b54a496c, type: 3}

@@ -16,7 +16,7 @@ Proje `00_Menu` ile açılır. Her demo sahnesinde **ESC** (gamepad: Select) men
 | `05_PostProcess` | Global Volume (Bloom, Vignette, Color Adjustments, Tonemapping, Film Grain, Chromatic Aberration) + mavi Local Volume (Blend Distance 3) | WASD: hareket, 1-6: override aç/kapa, 0: Global Volume, H: kırmızı vignette darbesi (DOTween) |
 | `06_JuiceAcKapa` | Aynı oyun juice'suz ve juice'lu: tween, kamera sarsıntısı, hit flash, Particle System, post-process | Tıkla: topla, J: hepsi aç/kapa, 1-5: katmanlar tek tek |
 | `07_Animasyon` | Keyframe: kodla üretilmiş AnimationClip ile dönen küp (Animator Controller). Animation Event: çekiç klibinin vuruş karesi `HammerImpact.OnHammerHit`'i çağırır (ses, parçacık, DOTween kamera sarsıntısı) | Space: çekiç vur, A: otomatik vuruş |
-| `08_Karakter` | Kenney karakterleri Humanoid (Avatar); Idle/Walk/Run ayrı FBX'lerden iki farklı gövdeye uygulanır (Retargeting). Köpek Generic, kendi klipleri. Walk/Run klibinde ModelImporter ile adım Animation Event'i (`FootstepAudio.Footstep`) | 1: Idle, 2: Walk, 3: Run |
+| `08_Karakter` | Kenney karakterleri Humanoid (Avatar); Idle/Walk/Run ayrı FBX'lerden iki farklı gövdeye uygulanır (Retargeting). Köpek Generic, kendi klipleri. Walk/Run klibinde ModelImporter ile adım Animation Event'i (`FootstepAudio.Footstep`). İnsansıların controller'ında `Speed` (float) + `Locomotion` 1D Blend Tree (Idle 0, Walk, Run 1); `LocomotionBlend` değeri `SetFloat` damping'iyle yumuşak sürer. Direct modda aynı Speed'e en yakın klip `Animator.Play` ile anında oynar (kopuk geçiş). Karışımda adım sesi yalnız ağırlığı 0.5'in üstündeki klipten çalar. Köpek yalnız 1/2/3 ile state geçişi yapar | 1: Idle, 2: Walk, 3: Run (hedef Speed), W/S veya Yukarı/Aşağı ok: Speed'i kademeli değiştir, B: Blend Tree / Direct |
 
 ## DOTween
 
@@ -55,6 +55,6 @@ Script çalışmazsa: `Set-ExecutionPolicy -Scope Process Bypass`. Editör açı
 - `Assets/JamDemo/Editor`: `SceneBuilder`, `BuildScript`, `SampleImporter`
 - `Assets/JamDemo/Shaders`: HLSL shader'lar; `ShaderGraph/Dissolve_SG.shadergraph`
 - `Assets/JamDemo/UI`: UXML, USS, tema, `HudData.asset` (data binding kaynağı; `Hud.uxml` GUID ile bağlı, silme)
-- `Assets/JamDemo/Tests/EditMode`: `HealthTests`, `AnimationEventTests` (event'in hedef metodu var mı; önce Sahneleri Oluştur), `HudBindingTests` (UXML'de binding tanımı, `HudData` bildirimi)
+- `Assets/JamDemo/Tests/EditMode`: `HealthTests`, `AnimationEventTests` (event'in hedef metodu var mı; önce Sahneleri Oluştur), `HudBindingTests` (UXML'de binding tanımı, `HudData` bildirimi), `BlendTreeTests` (`Humanoid.controller`'da `Speed` ve 3 motion'lı 1D Blend Tree; önce Sahneleri Oluştur)
 - `Assets/JamDemo/ThirdParty`: Kenney Animated Characters (Protagonists), Cube Pets, Impact Sounds. Hepsi CC0, lisans dosyası klasörde. Import ayarlarını (Humanoid/Generic, klipler, adım event'leri) `Sahneleri Oluştur` yazar
 - `Assets/JamDemo/Generated`: üretilen materyal, prefab, profil, doku (elle düzenleme)

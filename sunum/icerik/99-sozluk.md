@@ -144,6 +144,7 @@
 - **alpha** — Pikselin saydamlık değeri; 0 görünmez, 1 tam görünürdür.
 - **alpha clipping** — Eşiğin altındaki pikselleri tamamen atan görünürlük yöntemi.
 - **Animation Clip** — Bir özelliğin zaman içindeki değişimini anahtar karelerle saklayan asset.
+- **Animator Controller** — Animasyon state'lerini, transition'ları ve Parameter değerlerini yöneten asset.
 - **anticipation** — Ana hareketten önce yönü ve gücü haber veren hazırlık hareketi.
 - **Append** — Tween'i bir Sequence'in sonuna ekleyen işlem.
 - **asset** — Unity Project penceresindeki model, texture, script veya material gibi dosya.
@@ -151,6 +152,7 @@
 - **BindingMode.ToTarget** — Veriyi kaynaktan arayüze taşıyan tek yönlü bağlama modu.
 - **Blackboard** — Shader Graph property'lerinin listelendiği panel.
 - **Blend Distance** — Local Volume etkisinin sınırda yumuşakça karıştığı uzaklık.
+- **Blend Tree** — Birden çok animasyonu Parameter değerine göre ağırlıklarla karıştıran yapı.
 - **blit** — Görüntüyü başka bir çizim hedefine kopyalama veya işleyerek aktarma işlemi.
 - **Bloom** — Parlak bölgelerin çevresine ışık halesi ekleyen post-process efekti.
 - **build** — Projenin oyuncunun çalıştırabileceği çıktıya dönüştürülmüş hali.
@@ -160,11 +162,13 @@
 - **class seçici** — Aynı sınıftaki UI öğelerine ortak stil uygulayan USS kuralı.
 - **color grading** — Görüntünün renk, kontrast ve tonlarını birlikte düzenleme işlemi.
 - **Color Adjustments** — Pozlama, kontrast, filtre, ton ve doygunluk ayarları grubu.
+- **Compute Thresholds** — Blend Tree içindeki Threshold değerlerini seçilen ölçüte göre hesaplayan işlem.
 - **component** — GameObject'e davranış veya özellik ekleyen Unity parçası.
 - **compression** — Build dosyalarının indirme boyutunu azaltan sıkıştırma işlemi.
 - **CreateProperty** — C# özelliğini UI Toolkit bağlama sistemine görünür yapan etiket.
 - **culling** — Kameranın görmediği objeleri çizim listesinden çıkarma.
 - **data binding** — Veri değişince arayüzü otomatik güncelleyen bağlantı.
+- **damping** — Bir Parameter değerindeki ani değişimi zamana yayarak yumuşatan ayar.
 - **depth buffer / Z-buffer** — Her pikselde kameraya en yakın yüzeyin uzaklığını tutan tampon.
 - **Depth of Field** — Odak dışındaki alanları bulanıklaştıran post-process efekti.
 - **dissolve** — Bir maskeye göre pikselleri eleyerek erime görünümü üreten efekt.
@@ -221,6 +225,7 @@
 - **overdraw** — Aynı pikselin bir kare içinde birden çok kez boyanması.
 - **Override** — Volume Profile içinde varsayılanı ezen efekt veya parametre.
 - **Panel Settings** — UI Toolkit'in ölçek ve çizim ayarlarını tutan asset.
+- **Parameter** — Animator davranışını oyun verisiyle kontrol eden değer.
 - **post process** — Sahne çizildikten sonra tüm görüntüye uygulanan efekt zinciri.
 - **prepass** — Ana çizimden önce depth veya normal verisi hazırlayan geçiş.
 - **Priority** — Birden çok Volume çakıştığında hangisinin öne çıkacağını belirleyen değer.
@@ -250,13 +255,15 @@
 - **Skybox** — Sahnenin uzak arka planını oluşturan gökyüzü çizimi.
 - **Sorting Priority** — Aynı çizim grubundaki material'lerin sırasını etkileyen URP ayarı.
 - **SRP Batcher** — Benzer shader çizimlerini CPU tarafında verimli hazırlayan sistem.
+- **state** — Animator Controller içinde bir animasyon durumunu temsil eden düğüm.
 - **Sub Graph** — Birden çok Shader Graph'ta yeniden kullanılabilen düğüm grubu.
 - **texture** — Yüzeye kaplanan veya shader hesabında veri olarak okunan 2B resim.
-- **threshold** — Bir değerin hangi tarafta kalacağını belirleyen eşik.
+- **Threshold** — Blend Tree içinde bir animasyonun Parameter eksenindeki konumunu belirleyen eşik.
 - **Timeline** — Animasyon ve olayları zaman çizelgesinde sıralayan Unity aracı.
 - **timescale** — Oyun zamanının akış hızını belirleyen çarpan.
 - **Tonemapping** — Geniş parlaklık aralığını ekranın gösterebildiği aralığa dönüştürme.
 - **transparent** — Arkasındaki renkle karışan ve genellikle depth'e yazmayan yüzey.
+- **transition** — Animator state'leri arasındaki geçişi ve koşullarını tanımlayan bağlantı.
 - **tween** — Bir değeri belirli sürede başlangıçtan hedefe taşıyan animasyon.
 - **uGUI** — Canvas tabanlı yerleşik Unity runtime arayüz sistemi.
 - **UIDocument** — UXML dosyasını oyun içinde gösteren component.

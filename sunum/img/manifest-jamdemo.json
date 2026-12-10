@@ -226,5 +226,27 @@
         "height":  900,
         "source":  "local-jamdemo",
         "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/08_blend_tree.jpg",
+        "scene":  "08_Karakter",
+        "state":  "Blend Tree: Speed 0.75, Walk ve Run karışıyor",
+        "kind":  "screenshot",
+        "width":  1600,
+        "height":  900,
+        "source":  "local-jamdemo",
+        "license":  "own"
+    },
+    {
+        "file":  "img/jamdemo/flip_blend_tree.jpg",
+        "scene":  "08_Karakter",
+        "state":  "Blend Tree: Speed 0 → 1, Idle → Walk → Run yumuşak karışım",
+        "kind":  "flipbook",
+        "frames":  40,
+        "fps":  10,
+        "width":  800,
+        "height":  450,
+        "source":  "local-jamdemo",
+        "license":  "own"
     }
 ]

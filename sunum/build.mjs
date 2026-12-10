@@ -62,6 +62,7 @@ const DEMO_TITLE = {
   'Animation Event: doğru karede tepki ver': { scene: /07_Animasyon/i, state: /çekiç|cekic|vuruş|vurus|event|hammer/i, loose: true },
   'Humanoid mi, Generic mi?': { scene: /08_Karakter/i, state: /humanoid|generic/i, loose: true },
   'Su: dört küçük hareketi birleştir': { scene: /04_Shader/i, state: /(^|[^\p{L}])su([^\p{L}]|$)|water/iu },
+  'Blend Tree: animasyonları yumuşak karıştır': { names: ['flip_blend_tree.jpg'] },
   'Demo: component ekle, davranış değişsin': { names: ['01_component_genel.png'] },
   'Demo: küpten karaktere animasyon': { names: ['08_karakter_humanoid_generic.png'] },
   'Vaka: saydam objeler birbirini yiyor': { names: ['04_saydam_hata.png', '04_saydam_duzeltildi.png'] },

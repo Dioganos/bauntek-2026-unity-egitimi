@@ -20,6 +20,8 @@ namespace JamDemo.EditorTools
 
         public const string HammerStrikeClipPath = AnimDir + "/Hammer_Strike.anim";
         public const string WalkFbxPath = CharacterDir + "/Animations/walk.fbx";
+        const string LocomotionState = "Locomotion";
+        const string LocomotionSpeedParameter = "Speed";
         const float HammerImpactTime = 0.5f;
 
         // ======================= 07_Animasyon =======================
@@ -210,7 +212,8 @@ namespace JamDemo.EditorTools
             var env = Group("Environment");
             Prim(PrimitiveType.Plane, "Ground", env, Vector3.zero, new Vector3(2f, 1f, 1.4f), LitMat("Character_Ground", new Color(0.26f, 0.3f, 0.28f)));
 
-            var humanoidController = CreateStateController("Humanoid", assets.idle, assets.walk, assets.run);
+            float walkSpeed = WalkThreshold(assets.walk, assets.run);
+            var humanoidController = CreateLocomotionController("Humanoid", walkSpeed, assets.idle, assets.walk, assets.run);
             var dogController = CreateStateController("Dog_Generic", assets.dogIdle, assets.dogWalk, assets.dogRun);
 
             var footsteps = new[] { 0, 1, 2, 3, 4 }
@@ -233,10 +236,14 @@ namespace JamDemo.EditorTools
             Label3D("Generic", labels, new Vector3(2.4f, 1.35f, 0f), 0.3f);
 
             var ui = Group("UI");
-            var overlay = CreateOverlay(ui, "08 · Karakter (Rig)", "1 Idle   2 Walk   3 Run\nESC: menü");
+            var overlay = CreateOverlay(ui, "08 · Karakter (Rig)", "1 Idle   2 Walk   3 Run\nW/S, Yukarı/Aşağı: Speed\nB: Blend Tree / Direct\nESC: menü");
+            // İnsansılar: Speed + Locomotion Blend Tree. Köpek (Generic): eskisi gibi 1/2/3 ile state geçişi.
+            var blend = systems.AddComponent<LocomotionBlend>();
+            Set(blend, "animators", new Object[] { medium.GetComponent<Animator>(), large.GetComponent<Animator>() });
+            Set(blend, "walkSpeed", walkSpeed);
+            Set(blend, "overlay", overlay);
             var keys = systems.AddComponent<AnimatorStateKeys>();
-            Set(keys, "animators", new Object[] { medium.GetComponent<Animator>(), large.GetComponent<Animator>(), dog.GetComponent<Animator>() });
-            Set(keys, "overlay", overlay);
+            Set(keys, "animators", new Object[] { dog.GetComponent<Animator>() });
 
             return SaveScene(scene, "08_Karakter");
         }
@@ -304,6 +311,63 @@ namespace JamDemo.EditorTools
                 if (i == 0) machine.defaultState = state;
             }
             return controller;
+        }
+
+        /// <summary>
+        /// Speed (float) parametresi + "Locomotion" 1D Blend Tree (Idle 0, Walk walkSpeed, Run 1) varsayılan state.
+        /// Yanında Idle/Walk/Run tekil state'ler: B tuşundaki "Direct" mod Animator.Play ile bunlara atlar.
+        /// </summary>
+        static AnimatorController CreateLocomotionController(string name, float walkSpeed, AnimationClip idle, AnimationClip walk, AnimationClip run)
+        {
+            var controller = AnimatorController.CreateAnimatorControllerAtPath($"{AnimDir}/{name}.controller");
+            controller.AddParameter(LocomotionSpeedParameter, AnimatorControllerParameterType.Float);
+
+            var locomotion = controller.CreateBlendTreeInController(LocomotionState, out var tree, 0);
+            tree.name = LocomotionState;
+            tree.blendType = BlendTreeType.Simple1D;
+            tree.blendParameter = LocomotionSpeedParameter;
+            tree.useAutomaticThresholds = false;
+            tree.AddChild(idle, 0f);
+            tree.AddChild(walk, walkSpeed);
+            tree.AddChild(run, 1f);
+
+            var machine = controller.layers[0].stateMachine;
+            machine.defaultState = locomotion;
+            SetStatePosition(machine, locomotion, new Vector3(300f, 60f, 0f));
+            string[] states = { "Idle", "Walk", "Run" };
+            var clips = new[] { idle, walk, run };
+            for (int i = 0; i < clips.Length; i++)
+            {
+                var state = machine.AddState(states[i], new Vector3(560f, 60f + i * 80f, 0f));
+                state.motion = clips[i];
+            }
+            return controller;
+        }
+
+        static void SetStatePosition(AnimatorStateMachine machine, AnimatorState state, Vector3 position)
+        {
+            var children = machine.states;
+            for (int i = 0; i < children.Length; i++)
+                if (children[i].state == state) children[i].position = position;
+            machine.states = children;
+        }
+
+        /// <summary>
+        /// Walk eşiği = Walk hızı / Run hızı (Compute Thresholds → Speed mantığı, 0..1'e normalize).
+        /// Klipler yerinde (in-place) ise hız ölçülemez; 0.5'e düşer.
+        /// </summary>
+        static float WalkThreshold(AnimationClip walk, AnimationClip run)
+        {
+            float walkSpeed = new Vector2(walk.averageSpeed.x, walk.averageSpeed.z).magnitude;
+            float runSpeed = new Vector2(run.averageSpeed.x, run.averageSpeed.z).magnitude;
+            float threshold = 0.5f;
+            if (runSpeed > 0.05f && walkSpeed > 0.01f)
+            {
+                float ratio = walkSpeed / runSpeed;
+                if (ratio > 0.2f && ratio < 0.8f) threshold = (float)Math.Round(ratio, 2);
+            }
+            Debug.Log($"[JamDemo] Blend Tree: Walk {walkSpeed:0.00} m/s, Run {runSpeed:0.00} m/s → eşikler 0 / {threshold:0.00} / 1");
+            return threshold;
         }
 
         // ---------- Model import ayarları (Humanoid / Generic) ----------
