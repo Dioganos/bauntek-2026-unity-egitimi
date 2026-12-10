@@ -611,7 +611,7 @@ function frameHtml(it, alt, e) {
 }
 
 // ---- Videolar (video/ klasörü) ----
-// md sözdizimi: "video: video/dosya.mp4" ya da "video: video/dosya.mp4 | Etiket | ses" (ses: tıklayınca sesli oynar)
+// md sözdizimi: "video: video/dosya.mp4" ya da "video: video/dosya.mp4 | Etiket | ses" (tarayıcının kendi denetimleri; ses: klipte ses izi var, hoparlör simgesiyle açılır)
 // Dosya base64 olarak sayfa sonuna gömülür; tarayıcıda ilk gösterimde Blob URL'ye çevrilir.
 const VIDS = new Map();
 const VID_LIMIT = 30 * 1024 * 1024;
@@ -629,7 +629,7 @@ function videoFigure(slide) {
     const lab = label || (/-sonuc\.\w+$/i.test(rel) ? 'Sonuç' : 'Yapım');
     const sound = /^ses$/i.test(flag || '');
     frames.push(
-      `<div class="vid${sound ? ' vsnd' : ''}"><video data-vid="${v.id}" muted loop playsinline preload="none"${sound ? ' data-sound="1"' : ''}></video><span class="vlab">${esc(lab)}${sound ? ' · tıkla: ses' : ''}</span></div>`
+      `<div class="vid${sound ? ' vsnd' : ''}"><video data-vid="${v.id}" muted loop playsinline preload="none" controls controlslist="nodownload" disablepictureinpicture tabindex="0"${sound ? ' data-sound="1"' : ''}></video><span class="vlab">${esc(lab)}${sound ? ' · hoparlör simgesinden sesi aç' : ''}</span></div>`
     );
   }
   if (!frames.length) return null;

@@ -479,9 +479,11 @@ body.np #bar,body.np #barmenu{bottom:calc(30vh + 12px)}
 /* video slaytı: video büyük, sonuç klibi altta daha küçük */
 .sbody.fs:has(.fig-video){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
 .fig-video{align-self:start}
-.vids{display:flex;flex-direction:column;gap:14px;width:100%;align-items:center}
-.vid{position:relative;width:100%;border:3px solid var(--accent2);box-shadow:6px 6px 0 var(--fill);background:#000;line-height:0}
-.vids.n2 .vid:nth-child(2){width:62%}
+.vids{display:flex;flex-direction:column;gap:10px;width:100%;align-items:center}
+/* etiket videonun dışında, çerçevenin üstünde sekme gibi durur; görüntüyü örtmez */
+.vid{position:relative;width:100%;margin-top:26px;border:3px solid var(--accent2);box-shadow:6px 6px 0 var(--fill);background:#000;line-height:0}
+.vids.n2 .vid:first-child{width:94%}.vids.n2 .vid:nth-child(2){width:54%}
 .vid video{display:block;width:100%;height:auto;aspect-ratio:1600/898;background:#000}
-.vlab{position:absolute;left:0;top:0;padding:4px 12px;font-weight:700;font-size:20px;line-height:1.3;background:var(--fill);color:var(--fill-ink)}
-.vid.vsnd{cursor:pointer}.vid.vsnd.on .vlab{background:var(--good);color:#08301a}
+.vid video:fullscreen{background:#000;object-fit:contain}
+.vlab{position:absolute;left:-3px;bottom:calc(100% + 3px);padding:1px 10px;font-weight:700;font-size:18px;line-height:24px;white-space:nowrap;background:var(--fill);color:var(--fill-ink)}
+.vid.vsnd.on .vlab{background:var(--good);color:#08301a}

@@ -81,22 +81,43 @@
           var p = v.play();
           if (p && p.catch) p.catch(function () {});
         } else if (v.getAttribute('src')) {
+          if (document.activeElement === v) v.blur();
           v.pause();
           v.muted = true;
         }
       });
     });
   }
-  document.addEventListener('click', function (e) {
-    var box = e.target.closest ? e.target.closest('.vid.vsnd') : null;
-    if (!box || !box.closest('.slide.cur')) return;
-    var v = $('video', box);
-    v.muted = !v.muted;
-    if (!v.muted) v.currentTime = 0;
-    box.classList.toggle('on', !v.muted);
-    var p = v.play();
-    if (p && p.catch) p.catch(function () {});
-  });
+  // Oynatıcı tarayıcının kendi denetimleri (oynat, sarma, ses, tam ekran). Ses klibi açılınca etiketi yeşile döner.
+  document.addEventListener('volumechange', function (e) {
+    var v = e.target, box = v.closest && v.closest('.vid.vsnd');
+    if (box) box.classList.toggle('on', !v.muted && v.volume > 0);
+  }, true);
+  // Odak videodayken (ya da video tam ekrandayken) tuşlar videoya gider: ← → 5 sn sarar, Boşluk (oynatıcının kendisi) ve K oynat-duraklat,
+  // M ses, F video tam ekranı. Esc odağı bırakır; sunum kısayolları geri gelir. true döndürürse tuş işlenmiştir.
+  function videoKey(e, v) {
+    var k = e.key;
+    switch (k) {
+      case 'ArrowLeft': v.currentTime = Math.max(0, v.currentTime - 5); break;
+      case 'ArrowRight': v.currentTime = Math.min(v.duration || 0, v.currentTime + 5); break;
+      case ' ': return true; // Boşluk'u oynatıcı kendisi işler (oynat/duraklat); burada yalnız slayt geçişi engellenir
+      case 'k': case 'K':
+        if (v.paused) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+        break;
+      case 'm': case 'M': v.muted = !v.muted; break;
+      case 'f': case 'F':
+        if (document.fullscreenElement === v) document.exitFullscreen().catch(function () {});
+        else if (v.requestFullscreen) v.requestFullscreen().catch(function () {});
+        break;
+      case 'Escape':
+        if (document.fullscreenElement === v) document.exitFullscreen().catch(function () {});
+        v.blur();
+        break;
+      default: return false;
+    }
+    e.preventDefault();
+    return true;
+  }
   function startFlips() {
     $$('.flip', slides[cur]).forEach(function (el) { el._t0 = null; });
     if (!flipRaf) flipRaf = setTimeout(flipStep, 0);
@@ -250,7 +271,7 @@
   function helpHtml() {
     var rows = [
       ['← →  PgUp PgDn  Boşluk', 'Gezin'], ['Home  End', 'Baş / Son'], ['T', 'Tema'], ['N', 'Notlar'], ['P', 'Konuşmacı'],
-      ['O', 'Genel bakış'], ['E', 'Ek slaytlar'], ['F', 'Tam ekran'], ['R', 'Süreyi sıfırla']
+      ['O', 'Genel bakış'], ['E', 'Ek slaytlar'], ['F', 'Tam ekran'], ['R', 'Süreyi sıfırla'], ['Tıkla: video odağı', '←→: sar; Boşluk: oynat/duraklat; Esc: sunum kısayollarına dön.']
     ];
     return '<div class="hbox">' + rows.map(function (r) { return '<div><kbd>' + r[0] + '</kbd><span>' + r[1] + '</span></div>'; }).join('') + '</div>';
   }
@@ -402,6 +423,10 @@
     }
     if (tag === 'INPUT' && t.type === 'range' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) return;
     var k = e.key;
+    // video odaktayken ya da tam ekrandayken tuşlar videonundur; arkada slayt değişip video durmasın
+    var vfs = document.fullscreenElement;
+    var vk = tag === 'VIDEO' ? t : vfs && vfs.tagName === 'VIDEO' ? vfs : null;
+    if (vk) { videoKey(e, vk); return; }
     var ov = $('#overview');
     if (k === 'Escape') { ov.hidden = true; $('#help').hidden = true; closeMenu(); return; }
     if (!ov.hidden && k !== 'o' && k !== 'O') return;

@@ -124,7 +124,7 @@ video: video/17-volume-sonuc.mp4
 5. **Vignette** ekle. **Color** siyah, **Intensity** `0.218` olsun. Değiştirdiğin tüm parametrelerin sol kutularını işaretle.
 6. **Lighting > Environment** içinde ortam ve gölge rengini mavi tonuna çek. **Other Settings** içinde **Fog** aç. Modu **Exponential Squared** yap. **Density** değerini yaklaşık `0.01` değerinden `0.089` değerine çıkar.
 7. **Main Camera** arka plan rengini siyah yap. **Post Processing** kutusu açık olsun. **Game view** karanlık görünür.
-8. **GameObject > Light > Spot Light** ekle. Işığı bir küpün üstüne taşı. **Inner / Outer Spot Angle** yaklaşık `36.3 / 57.6` olsun. **Intensity** `5.44`, **Range** `7.37`, **Shadow Type** **No Shadows** olsun.
+8. **GameObject > Light > Spot Light** ekle. Işığı bir küpün üstüne taşı. **Inner / Outer Spot Angle** yaklaşık `36.3 / 57.6` olsun. **Intensity** `5.44`, **Range** `7.37` olsun. **Spot Light** nesnesinin **Light** bileşeninde **Shadow Type** değerini `Soft Shadows` yap.
 
 **Demo:** Aynı sahnenin karanlık, sisli, kenarları hafif bozuk ve spot ışıklı görünümünü sonuç klibinde göster.
 
@@ -133,6 +133,7 @@ Unity 6.3 URP sahnesinde birkaç küp ve ışık var.
 Global Volume efektleri, sis ve Spot Light birlikte ayarlanıyor.
 Sonuç klibinde sahne karanlık, sisli, kenarları hafif bozuk ve spot ışıklı görünüyor.
 Efekt görünmezse kameradaki **Post Processing** kutusunu ve değiştirilen parametrelerin override kutularını kontrol et.
+Videoda gölge açılmıyor; öğrencilere Shadow Type değerini Soft Shadows yapmalarını ayrıca söyle.
 
 ---
 ## Hazır su shader'ını okuyup ayarla
